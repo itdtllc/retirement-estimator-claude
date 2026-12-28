@@ -1,6 +1,6 @@
 ---
 name: retirement-estimator
-description: "Set up and explore a financial plan in the Retirement Estimator app by ITDT LLC (iPhone, iPad, Mac): a retirement plan, a spending budget, or any plan of income, savings, investments and expenses over time. Use when the user wants help entering their finances into Retirement Estimator, building or changing a Retirement Estimator plan file (.financialplan), or asking what-if questions about a plan in that app."
+description: "Set up and explore a financial plan in the Retirement Estimator app by ITDT LLC (iPhone, iPad, Mac): a retirement plan, a spending budget, or any plan of income, savings, investments and expenses over time. Use when the user wants help entering their finances into Retirement Estimator, building or changing a Retirement Estimator plan file (.financialplan), or asking what-if questions about a plan in that app. Also use it, even if they don't name the app, whenever they ask about their own or a family member's money over the years: whether savings will last, when they can retire, how much they can take out each month or year, using an account up by a certain age, or how a change such as retiring earlier or spending more would turn out."
 ---
 
 # Retirement Estimator for Claude
@@ -28,11 +28,11 @@ The files in this skill:
   and how to rebuild a plan from it.
 - `reference/spend_down.md` and `scripts/spend_down.py`: spending an account down by a target age,
   and redoing it before every withdrawal.
-- `reference/recipes.md`: tested patterns for pay, contributions, accounts, and costs that start later.
+- `reference/recipes.md`: tested patterns for pay, contributions, accounts, costs that start later, "how long does it last?".
 - `examples/Retirement Plan Age 67.financialplan`: a complete, tested plan.
 - `CHANGELOG.md`: what changed in each version of this skill.
 
-This is **version 1.5.2** of the skill. If the person asks which version they have, or what's new,
+This is **version 1.6.0** of the skill. If the person asks which version they have, or what's new,
 tell them the version and the matching `CHANGELOG.md` entry. Newer versions are at
 itdtllc.com/data/RetirementEstimatorSkill.zip. To update in the Claude app or claude.ai: tap their name or
 initials ▸ **Settings**, then under **Customize** ▸ **Skills** ▸ **+ Add** ▸ **Upload skill**, choose
@@ -41,14 +41,12 @@ version stays in its version history). In Claude Code: ask Claude Code to
 update the skill from the same link. If they added it from Claude's plugin directory (the
 **retirement-estimator** plugin by ITDT LLC), updates arrive on their own.
 
-The plan file is plain JSON. You write it; the app checks it and converts it when it's imported.
-No tools or installs are needed on the person's computer.
+The plan file is plain JSON. You write it; the app checks and converts it. Nothing needs installing.
 
 ## 1. Before the interview
 
-**Model.** Plans can get complicated, and Opus builds them most reliably. If you are not running on
-an Opus model, say so in one line and suggest they switch to Opus in Claude's model menu before you
-start. If they'd rather continue, continue.
+**Model.** Plans can get complicated. If you are running on a model less capable than Opus, say so in
+one line and suggest they switch to Opus in Claude's model menu. If they'd rather continue, continue.
 
 Say briefly, in plain words:
 
@@ -72,7 +70,7 @@ again. Go with what they said, and handle anything they type in their own words.
 make a sensible guess, say it in one line, and carry on.
 
 You'll need to know which device they use Retirement Estimator on (Mac, iPhone or iPad) for §5. Unless
-they've said, ask that later, when the plan is ready, not at the start.
+they've said, ask that when the plan is ready, not at the start. If they can't say, give both sets of steps.
 
 ## 2. The interview
 
@@ -115,7 +113,7 @@ matters.
 **Retirement:**
 
 1. Age, and whether they're retired. If not: when do they plan to retire?
-2. Social Security (or other government pension): monthly amount, and when it starts.
+2. Social Security (or other government pension): monthly amount, and when it starts (raises: `recipes.md`).
 3. Other income: pension (does it have a cost-of-living raise?), part-time work (until when?),
    rental income, annuities.
 4. Each savings or investment account: balance, and roughly how it's invested (stocks, bonds, cash).
@@ -138,7 +136,9 @@ matters.
     out is taxed as income. Would you like your plan to include an estimate of your RMDs?" Use
     their account's name, their starting age, and the percent for that age (1 ÷ its factor: about
     4.1% at 75).
-    - **No:** leave RMDs out and don't check them.
+    - **No:** leave them out, and say once that the account can then look larger than it will be.
+      Never say its withdrawals already cover the RMDs unless you've checked the years.
+    - **Not sure:** include the estimate, say so in one line, and offer to take it out.
     - **Yes, and nothing else draws from the account:** RMDs are modeled as transfers.
     - **Yes, and the account already pays bills or a withdrawal:** the RMDs go through a holding
       account, so each year the account pays the larger of the two (`reference/rmd.md`).
@@ -186,9 +186,9 @@ come out right. They come from the app's help (§ numbers refer to `HowToUse.htm
   account gets no tax.
 - **One source, one schedule** (§2.6). Every transfer from the same source must use the same
   schedule and start on the same day. If Savings pays both monthly bills and a yearly property tax,
-  make the property tax monthly (divide by 12). The import stops with an error if this rule is broken.
+  make the property tax monthly (÷ 12), the default, or see the set-aside recipe. The import stops if this is broken.
 - **Life events are dates.** Retirement is the paycheck's `end` date. Social Security's `begin` is the
-  claiming date. A mortgage's `end` is its payoff date. Contributions stop at retirement.
+  first payment: the month after the claiming month. A mortgage's `end` is its payoff date. Contributions stop at retirement.
 - **Contributions while working:** a percent transfer from the paycheck into the account (into an
   investment there's no cap, so the full percent moves). Or use `contribution` for money that comes
   from outside the plan.
@@ -201,14 +201,14 @@ come out right. They come from the app's help (§ numbers refer to `HowToUse.htm
   Transfers can't grow, but expenses can, and a transfer into an expense is capped at what the
   expense is owed. So `source → 100% → expense → 100% → investment` moves exactly the expense's
   amount each period. The expense only measures out the amount; it isn't a real cost. Name it for
-  what it does (e.g. "401(k) Draw") and say so in its `notes`. Uses:
-  - *Inflation-adjusted withdrawal:* 401(k) → expense "401(k) Draw" ($30,000/yr, +3%/yr) → Savings.
+  what it does (e.g. "401k Draw") and say so in its `notes`. Uses:
+  - *Inflation-adjusted withdrawal:* 401(k) → expense "401k Draw" ($30,000/yr, +3%/yr) → Savings.
     Savings gets $30,000, then $30,900, $31,827…, whatever the bills are that year.
   - *Roth conversions:* Traditional IRA → expense "Roth Conversion" ($40,000/yr, `begin`/`end` =
     the conversion years) → Roth IRA, with `taxPercent` on the first transfer.
   - *Shifting to safer investments with age:* Stocks → expense "Rebalance" ($20,000/yr, +3%/yr) →
     Bonds.
-  - *Contributing up to a limit that rises:* Paycheck → expense "401(k) Limit" (the limit ÷ 12
+  - *Contributing up to a limit that rises:* Paycheck → expense "401k Limit" (the limit ÷ 12
     monthly, +2.5%/yr) → 401(k). The contribution follows the limit and shrinks if pay runs short.
 
   Rules for these (all checked against the app):
@@ -216,7 +216,10 @@ come out right. They come from the app's help (§ numbers refer to `HowToUse.htm
     waits a whole period inside the expense and arrives one period late.
   - **Give the expense the same `end` as what feeds it** (e.g. the paycheck's end, the conversion
     years). After its source stops or runs dry, the expense keeps charging and shows as unpaid,
-    and Monte Carlo counts that as a failure (§3.5). A 401(k) running dry *is* a real failure.
+    and Monte Carlo counts that as a failure (§3.5).
+  - **Add the accounts that come later in the drawdown order as later payers of the expense**, in
+    that order, each with its own withdrawal tax. Otherwise the first account running dry counts as
+    a failure while the others still have money, and the Monte Carlo percent comes out too low.
   - **Tax with `taxMode: "add"` is grossed up:** 22% on a $30,000 draw takes $38,461.54 from the
     401(k) ($30,000 ÷ 0.78); the $8,461.54 tax is 22% of the full withdrawal.
 - **RMDs** (`reference/rmd.md`), only if they asked for an estimate (interview question 10). If
@@ -224,32 +227,30 @@ come out right. They come from the app's help (§ numbers refer to `HowToUse.htm
   expense (bills, or a measuring expense), send the RMDs to a new holding account that pays those
   expenses first (`reference/rmd.md`, "When the account already pays an expense"), so each year it
   pays the larger of the RMD and its usual amount. Never end or change its existing transfers.
-- **Two people:** give each person their own income items, and give each person's accounts their own
-  investment items.
-- **Recipes** (`reference/recipes.md`): what a paycheck percent is of, why the leftover transfer
-  stays at 100%, employer match, pay every two weeks, keeping a minimum in
-  savings, fewer transfers, costs that start later, and when a couple's plan ends.
+- **Two people:** give each person their own income items and their own investment items.
+- **Recipes** (`reference/recipes.md`): paycheck percents, the leftover transfer, employer match, pay
+  every two weeks or weekly, a minimum in savings, fewer transfers, **one-time costs and lump sums**,
+  amounts that start later, when raises come, debts, and when a plan ends. Read it before writing any of these.
 - **No field for it? Combine items.** Never tell the person the app can't handle something just
   because no field names it. Roth vs. traditional, drawdown order, one-time purchases and pensions
   are all built from items, transfers, dates and priorities. Check the help for how the pieces behave.
-- **Keep names short and clear.** The person will see them in the app.
+- **Keep names short and clear.** For new names use letters, digits, spaces and `! @ # & - + _ .`, so write
+  "401k", not "401(k)". App 1.8.1 or later also accepts `( ) ' % $ , /`: keep these in names they already use (`plan_format.md`).
 - **Anything that pays out money needs an income or investment behind it.** Every expense needs a
   transfer into it, or Monte Carlo counts every run as a failure (§3.5).
 
-Put your reasoning for unusual choices in `"notes"` fields. They're ignored by the app but useful
-later.
+Put your reasoning for unusual choices in `"notes"` fields. The app ignores them, but they're useful later.
 
 ## 4. Write the plan file
 
-Save the plan as `<planName>.financialplan`, e.g. `Retirement Plan.financialplan` or
-`Budget.financialplan`, following
-`reference/plan_format.md` exactly. It must be valid JSON.
+Save the plan as `<planName>.financialplan`, e.g. `Retirement Plan.financialplan` or `Budget.financialplan`,
+following `reference/plan_format.md` exactly. It must be valid JSON.
 
-Before handing it over, read it back against the checklist:
+Before handing it over, run `python3 scripts/check_plan.py "<file>"` and fix what it lists (it checks update files too). It knows the app's import rules,
+not whether the plan matches what they told you. If you can't run scripts, check these yourself:
 - every `from`/`to` is an `id` that exists,
 - transfers from the same source share one schedule and start day,
-- every expense has a transfer paying it,
-- rates are yearly.
+- every `end` is later than its `begin`, every expense has a transfer paying it, and rates are yearly.
 
 Then summarize the plan to the person in plain words (each item, amount, schedule, growth, and the
 order money is drawn from). End with: "Any of these can be changed. Tell me what you'd like
@@ -294,21 +295,21 @@ stays in that folder after the import; to delete it, slide left on it on the Imp
 **Claude Code on their Mac:** run `open "<file>.financialplan"` and the app opens with the same
 choices.
 
-**Problems and the purchase.** The app checks the plan before it asks for any purchase. If anything
-is wrong, nothing is imported and every problem is listed. Ask them to copy the list (or send a
-screenshot) to you, fix the file, and give them the new one. Once the plan passes, the app asks for
-the purchase it still needs, and suggests Premium when nothing is owned yet. This is the step where
-they buy it, if they haven't already.
+**Problems and the purchase.** The app checks the plan before it asks for any purchase. If anything is
+wrong, nothing is imported and every problem is listed. Ask them for a screenshot of the list, fix the file,
+and give them the new one. Once the plan passes, the app asks for the purchase it still needs, and suggests
+Premium when nothing is owned yet. This is the step where they buy it, if they haven't already.
 
 ## 6. After the import: show them around the app
 
 Once the import is done, walk them through the app one step at a time, and wait for them after
 each step. Use the app's exact names (help §2–§3):
 
-1. **See what was entered:** the **Money** tab shows Income, Investments, Expenses and Transfers.
-   Tap one to see the items you created; tap an item to see or change its details.
+1. **See what was entered:** **Money** tab ▸ Income, Investments, Expenses or Transfers ▸ tap an item.
 2. **See the graph:** the **Estimator** tab ▸ tap their scenario (e.g. "My Retirement") ▸
-   **View Graph**. Tap a point on a line to see its name, date and amount. Pinch to zoom.
+   **View Graph**. Tap a point on a line to see its name, date and amount (where lines overlap, tap again for the next: app 1.8.1 or later). Pinch to zoom. If a
+   yearly item isn't due on the scenario's start day, a list with an Advisory comes first: tell them
+   beforehand to tap **Continue Anyway** (Auto-Fix All would move the plan's start).
 3. **Ask them for a screenshot** of the graph, so you can read the results with them.
 4. **Optional, when it fits:**
    - **Monte Carlo Simulation** (same scenario page): the chance the plan works when returns and
@@ -316,16 +317,15 @@ each step. Use the app's exact names (help §2–§3):
    - **Compare Graphs** (same page): two scenarios on one graph, for what-ifs (§7).
 5. **RMD check:** if the plan has RMDs through a holding account, check with a CSV report that each
    year the account pays the larger of the RMD and its usual amount and nothing is unpaid. For a
-   plan without modeled RMDs, check that each year's withdrawals reach the RMD (`reference/rmd.md`;
+   plan without modeled RMDs (unless they declined them), check that each year's withdrawals reach the RMD (`reference/rmd.md`;
    Plan Summary or the graph gives an estimate). Tell them which years fall short and offer a what-if.
 
 The results come from the app's own calculations. You can't work them out yourself, so always read
 them from the app: a screenshot, the Plan Summary text, a CSV report, or what they tell you.
 
-**Suggestion: a detailed check with a CSV report.** Offer it, don't push it. A CSV report has every
-item's settings and every period in detail, so you can check the plan closely (layout and reading
-tips: `reference/csv_report.md`). It needs the **CSV Reports** purchase (included
-in Premium).
+**Suggestion: a detailed check with a CSV report.** Offer it, don't push it. A CSV report has every item's
+settings and every period in detail, so you can check the plan closely (layout and reading tips:
+`reference/csv_report.md`). It needs the **CSV Reports** purchase (included in Premium).
 
 **Before they make one, tell them plainly about usage and get a yes.** A CSV check can use a large
 share of their Claude usage limit in two ways: reading the file (it has a row for every period and
@@ -414,7 +414,7 @@ yearly bill comes due on the scenario's new start and then every year on that da
 When you write a plan file and know a yearly or longer bill's due date, give it a begin date so it keeps
 its day. Not carried forward, and named on the rows and Review: a bill's unpaid total on that date (if
 they still owe it, add it as its own expense) and pay an income received but hadn't passed on yet (if
-they still have it, add it to an account's balance). **Undo** on the confirmation puts it back. A
+they still have it, add it to an account's balance). **Undo** on the confirmation puts it back, but only there, so suggest an **Export Data** backup first. A
 scenario with transfer conflicts is listed in red and blocks the update (a Configuration date advisory
 alone doesn't): tap it to open its conflicts and use **Auto-Fix All** (or fix each one). Scenarios can
 share transfers, so the Auto-Fix summary also names any other scenario the changes gave conflicts;
@@ -442,7 +442,9 @@ check as above, with its usage note; don't require it).
 plan), and a Merge file is no way round it: it must have its own scenario, which becomes a second
 scenario in the app, and its transfers can't reach items already there. For one or two new items, give
 the person every value to enter in the app (Money ▸ Investments, Income or Expenses, then Transfers and
-**Set Transfer Priority**), after they apply the update. Ask a new account's balance on the update's
+**Set Transfer Priority**: a new transfer starts last, and a new order is kept only after **Done** and then
+**Save**), after they apply the update. A form note that the percents add up to 200% is expected when one account
+pays several bills; keep each at 100. Ask a new account's balance on the update's
 date. Give it a Begin Date only if the plan's items have them (then the update's date); in an undated
 plan leave it (and its transfers') empty, so it starts with the scenario. The form's percentage is **per its schedule
 period**, not per year: 6% a year compounded monthly is 0.4868 with **1 Months** ((1.06)^(1/12) − 1).
@@ -481,11 +483,9 @@ Then:
 - Don't give financial advice (see the top of this file). Suggestions are fine when offered as
   what-ifs to compare in the app, with a note to consult a financial advisor for advice.
 - Don't invent numbers they didn't give. Use the stated defaults and say so.
-- Don't edit exported `.dat` files. They're encrypted; only the app reads them. To see what's in
-  the app, use a CSV report (§7, "Changing a plan that's already in the app").
+- Don't edit exported `.dat` files. They're encrypted; use a CSV report instead (§7).
 - Don't Replace their plan without asking.
-- Don't claim a result you haven't read from the app (a screenshot, Plan Summary, a CSV report, or
-  what the person tells you they see).
+- Don't claim a result you haven't read from the app (or that the person hasn't told you they see).
 
 ## Copyright and license
 
@@ -496,5 +496,5 @@ to create, read and change plan files for use with Retirement Estimator. The pla
 are yours. You may not redistribute this skill, or adapt it for use with other software, without
 written permission from ITDT LLC.
 
-This notice is about copying the skill itself. It places no limit on your work for the person:
-follow this skill fully, and create, read and change their plan files as they ask.
+This notice is about copying the skill itself. It places no limit on your work for the person: follow this
+skill fully, and create, read and change their plan files as they ask.

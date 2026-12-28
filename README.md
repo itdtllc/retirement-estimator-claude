@@ -59,7 +59,8 @@ themselves. What you tell Claude stays in your Claude account under Anthropic's 
 The plan files Claude makes are plain JSON that you download and open in the app, which keeps your
 data on your device. ITDT LLC does not receive or collect any of your information.
 
-The bundled Python scripts (`spend_down.py`, `ss_claiming.py`) only do arithmetic on the numbers
+The bundled Python scripts (`check_plan.py`, `rmd_transfers.py`, `spend_down.py`, `ss_claiming.py`) only check your plan file
+and do arithmetic on the numbers
 Claude passes them and read or write the plan file you're working on. They make no network calls.
 
 ## Not financial advice

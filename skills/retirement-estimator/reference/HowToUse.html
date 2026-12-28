@@ -135,7 +135,7 @@ nav a:hover {
     <li>Income Name - Enter any name to identify the income.</li>
     <li>Income Payment
         <ul>
-            <li>Payment - Enter the amount of the payment.</li>
+            <li>Payment - Enter the amount of the payment as it will be on the Begin Date. The first increase comes one increase period later. Pay that no transfer has used yet is kept and is available for later transfers from this income.</li>
             <li>Payment Schedule - Enter a number and choose Days, Weeks, Months, Quarters, or Years. Income payments will be calculated according to this schedule.</li>
             <li>Convert Payment to Payment Schedule &#8212; Enabling will convert Payment to changes made in Payment Schedule. The Gregorian calendar is used for conversion to account for leap year.</li>
         </ul>
@@ -217,7 +217,7 @@ nav a:hover {
     <li>Expense Name - Enter any name to identify the expense.</li>
     <li>Expense Cost
         <ul>
-            <li>Cost - Enter the amount of the cost.</li>
+            <li>Cost - Enter the amount of the cost as it will be on the Begin Date. The first increase comes one increase period later.</li>
             <li>Cost Schedule - Enter a number and press Days, Weeks, Months, Quarters, or Years. Expense costs will be calculated according to this schedule.</li>
             <li>Convert Cost to Cost Schedule &#8212; Enabling will convert Cost to changes made in Cost Schedule. The Gregorian calendar is used for conversion to account for leap year.</li>
         </ul>
@@ -323,7 +323,7 @@ nav a:hover {
     <li><strong>When saving an Estimator Configuration.</strong> If the begin date you typed misaligns with one or more transfers, the app offers to update the begin date to a single date that resolves them all — for example <em>Update to 12/15/2026</em> / <em>Save as typed</em>. If no single date resolves all of them (transfers with different schedules can't share one alignment date), a heads-up alert lists the count and reminds you that the misalignment will appear in the conflicts list when you next Generate, Chart, or run Monte Carlo.</li>
     <li><strong>When you change an expense's schedule.</strong> Every fixed-amount transfer paying into that expense is automatically re-expressed on the new schedule so the daily cash flow is preserved. A $500/month transfer becomes $6,000/year (and vice versa) without any prompt. When a transfer fix changes its own schedule, the transfer's amount or percent is similarly recomputed to preserve equivalence — fixed amounts always, and percent only when the source is an Investment (percent on an Income or Expense source is schedule-invariant by definition).</li>
     <li><strong>When a transfer's schedule does not match its source.</strong> A percentage transfer pays an even amount only when its schedule lines up with the schedule of the income or expense it draws from. When they differ, the Income or Expense form shows an advisory at the top of the form, and the same item is listed under <em>Uneven Payments</em> in the conflicts list. The one-tap fix changes the source's own schedule and re-expresses its amount to keep the same total, so the transfer pays evenly. Auto-Fix All resolves these together with scheduling conflicts.</li>
-    <li><strong>When tapping View Graph, Generate CSV Report, or Monte Carlo Simulation.</strong> A list of every current scheduling conflict, Uneven Payments item, and Configuration Date Advisory is displayed. Tap a row to jump directly to the right surface to fix that side — a transfer's edit screen, a source income or expense's edit screen, a destination expense's edit screen, or the Estimator Configuration. If only Configuration Date Advisories are present (no blocking conflicts), generation proceeds silently without showing the list.</li>
+    <li><strong>When tapping View Graph, Generate CSV Report, or Monte Carlo Simulation.</strong> A list of every current scheduling conflict, Uneven Payments item, and Configuration Date Advisory is displayed. Tap a row to jump directly to the right surface to fix that side — a transfer's edit screen, a source income or expense's edit screen, a destination expense's edit screen, or the Estimator Configuration. The list also appears when only Configuration Date Advisories are present; tap Continue Anyway to go on.</li>
     <li><strong>Auto-Fix All.</strong> On the conflicts list above, an <em>Auto-Fix All</em> button at the top attempts to resolve every conflict in the list at once. A warning first summarizes the kinds of changes that can happen — transfer schedule edits, transfer amount / percent recomputation, expense schedule propagation, matching a source's schedule to the transfers that draw from it, and Estimator Configuration begin-date alignment. After the run a summary screen lists every change made and any conflicts that could not be auto-fixed. Two buttons let you <em>Undo</em> everything in one tap, or <em>Keep &amp; Continue</em> to commit the changes and re-run the report.</li>
     <li><strong>Continue Anyway.</strong> The conflicts list also has a <em>Continue Anyway</em> button. It generates the report from the data exactly as entered, without changing anything. The items in the list explain what will happen: when two transfers from the same source have different schedules, the source pays whichever transfer has the earlier date first, so the priority order you set is not applied to those transfers.</li>
 </ul>
@@ -396,7 +396,7 @@ nav a:hover {
     <li>CSV Report/Graphing Options - Show the Report/Graphing Options page.
         <ul>
             <li>Align CSV Report Columns By Date &#8212; If enabled then column data in the CSV report will be aligned by date. Aligning CSV report columns by date can make it easier to identify data entry problems.</li>
-            <li>Color - Each Income, Investment, and Expense can have a user defined color. Press and hold the color until the color wheel appears. Move the brightness slider and color wheel to change colors.</li>
+            <li>Color - Each Income, Investment, and Expense can have a user defined color. Press the color to show the color wheel. Move the brightness slider and color wheel to change colors.</li>
             <li>Fill - Each Income, Investment, and Expense can have the line color filled below the line in the graph.</li>
             <li>Output - Each Income, Investment, Expense, and Transfer can be enabled or disabled for output. If disabled then the item will not appear in the line graph or CSV report.</li>
             <li>Enabled - Each Income, Investment, Expense, and Transfer can be enabled or disabled. If disabled then the item will not be included in calculations and will not be output in the line graph, CSV report, or Monte Carlo simulation. Use the Enabled toggle to quickly experiment with how adding or removing an income source, investment, or expense affects the Monte Carlo Probability of Success &#8212; disable an item, run the simulation, then re-enable it and run again to compare results.</li>
@@ -413,7 +413,7 @@ nav a:hover {
         <ul>
             <li>The line graph will show each enabled and output Income, Investment, and Expense. The vertical y axis is by money and the horizontal x axis is by time.
                 <ul>
-                    <li>Press a point on the graph to open a bubble with information about that point such as name, date, amount, etc.</li>
+                    <li>Press a point on the graph to open a bubble with information about that point such as name, date, amount, etc. Where lines overlap, tap the same spot again to show the next line.</li>
                     <li>The denominations on the vertical y axis are K for thousands, M for millions, B for billions, T for trillions, and Q for Quadrillions.</li>
                     <li>Zoom in and out of the graph by pinching in or out.</li>
                     <li>If calculations are taking too long for points on the line graph to appear then press &#8220;Back&#8221; to cancel calculations and return to the Estimator Configuration.</li>
@@ -478,10 +478,10 @@ nav a:hover {
 <p class="indent">Tap or drag on the chart to open an information panel at the bottom of the screen showing details for the selected date:</p>
 
 <ul>
-    <li>The date and approximate years from the current date.</li>
+    <li>The year and approximate years from the current date.</li>
     <li>The portfolio value at each percentile (P90, P75, P50, P25, P10) &#8212; values at or below zero are shown as &#8220;Depleted&#8221;.</li>
     <li>The percentage of simulations still solvent at that date, color-coded the same as the Probability of Success label.</li>
-    <li>A breakdown of how many simulations failed due to portfolio depletion vs. unpaid expenses &#8212; hidden when all simulations are still solvent at that date.</li>
+    <li>A breakdown of how many simulations failed due to portfolio depletion vs. unpaid expenses &#8212; hidden when no simulation has failed by that date.</li>
 </ul>
 
 <p class="indent">Tap the panel to dismiss it.</p>

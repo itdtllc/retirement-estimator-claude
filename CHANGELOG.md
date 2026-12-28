@@ -7,6 +7,33 @@ has its own version numbers, listed after it. The newest version is first in eac
 
 The newest version is first. The skill's version is separate from the app's version.
 
+### 1.6.0 (2026-12-27)
+
+- **Just ask.** Questions such as "Will my money last?" or "How much can I take out each month?" now start the
+  skill, even when you don't name the app.
+- **Plans are checked before you get them.** Claude runs a checker that knows the app's import rules on every
+  plan and update file, so a mistake is fixed before you open the file.
+- **RMD estimates are worked out by a script,** one transfer for each year of age, and Claude asks for both
+  spouses' birth years. If this year's RMD is still to come, the plan accounts for it first.
+- **"How long does the money last?"** Claude shows you where to read the answer on the app's graph.
+- **Turning 65 during the plan:** Claude asks about health coverage now and what you expect Medicare to cost.
+- **Matches app 1.8.1:** CSV reports show rates with up to four decimals, so a plan rebuilt from a report keeps
+  finer rates. Names such as "401(k)" or "Dad's IRA" stay as you typed them. The app's help is updated too.
+- **Small differences after an edit:** in app 1.8.0 and earlier, saving an item rounded its rates to two
+  decimals. Claude can explain when that moved a result; app 1.8.1 keeps them exactly.
+- **A spouse's Social Security benefit** is compared using the amounts at full retirement age.
+
+### 1.5.3 (2026-12-26)
+
+- **One-time costs and lump sums**, such as a new roof, a car every few years or a house sale, now have a
+  tested recipe. So do debts, income that starts years from now, and when yearly raises come.
+- **Monte Carlo with a set withdrawal.** When a plan measures out a regular withdrawal, the accounts that come
+  later can now cover it too, so the chance of success reflects all your savings.
+- **Social Security raises:** the raise SSA has announced for next January is used instead of an assumed one.
+- **RMDs:** clearer choices, including when you aren't sure, and guidance for more than one pre-tax account.
+- **Clearer steps** for the graph's date advisory and for adding a new account by hand, and item names you can
+  edit freely in the app.
+
 ### 1.5.2 (2026-10-26)
 
 - **Spend-downs stay on target with Update Balances.** When you redo a spend-down before a
@@ -145,6 +172,17 @@ The newest version is first. The skill's version is separate from the app's vers
 
 The newest version is first. This add-on works alongside the Retirement Estimator skill and has its
 own version number.
+
+### 1.1.3 (2026-12-27)
+
+- From mid October, Claude is told when the next January's announced raise is missing, and can add it.
+
+### 1.1.2 (2026-12-26)
+
+- **Yearly raises in January:** a claiming age whose payments start in another month now goes into the
+  plan as two incomes, the first year and the years after, so each cost-of-living increase
+  arrives in January, as Social Security pays it.
+- **January 2027's raise** is SSA's announced 3.6% for people who have turned 62, instead of the assumed rate.
 
 ### 1.1.1 (2026-10-26)
 

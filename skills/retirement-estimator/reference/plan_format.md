@@ -20,6 +20,12 @@ are only for explanation.)
 Any object may also have a `"notes"` field. The app ignores it, so use it to record why a value
 was chosen. Any other unknown field is an error.
 
+**Names:** letters, digits, spaces and `! @ # & - + _ .` work in every app version. App 1.8.1 or later also
+accepts `( ) ' % $ , /`, as in "401(k)" or "Dad's IRA". The import takes any character, but the app's forms refuse
+the name when the person saves that item if it has one of these in app 1.8.0 or earlier, or another
+character, such as `:` or `"`, in any version. So use the first set for new names, and keep a name the
+person already has in the app.
+
 ## Schedules (`every`, `compound`, `reportBy`)
 
 Text such as `"month"`, `"monthly"`, `"year"`, `"quarter"`, `"week"`, `"day"`, `"2 weeks"`, or
@@ -31,6 +37,8 @@ Text such as `"month"`, `"monthly"`, `"year"`, `"quarter"`, `"week"`, `"day"`, `
 - Leave a date out to use the scenario's begin or end date.
 - An `end` date is included: a payment or bill due on it is made (checked in the app). To stop
   before a due date, end the day before it.
+- `end` must be **later than** `begin`; the import refuses the same day. For something that happens
+  once, end it before the next due date (`recipes.md`, "One-time costs and lump sums").
 - Start things on the **1st of a month** unless there's a reason not to (see the Transfers rules).
 
 ## Income

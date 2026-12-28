@@ -48,6 +48,18 @@ reduction: with FRA 67, 59 months early = 70.42% of the FRA amount, not 70%.
 - The monthly benefit is rounded down to the whole dollar.
 - The benefit for a month is paid in the following month.
 
+## Yearly raises (COLAs)
+
+- A COLA takes effect in December and is first paid in January (ssa.gov, "Latest Cost-of-Living Adjustment").
+- It applies from December of the year a person turns 62 (20 CFR 404.271). Before that, the estimate moves with
+  national wages instead; the skill uses the assumed COLA for those years too, which is a simplification.
+- Announced: 3.6% for January 2027 (SSA, October 14, 2026). **Add the new one to `ANNOUNCED_COLAS` in the script each October.**
+
+## Claiming late, with back benefits
+
+After full retirement age, an application can reach back up to 6 months, never to a month before full retirement age
+(20 CFR 404.621(a)(2) and (3)).
+
 ## Check values (percent of the FRA amount)
 
 | Claim at | FRA 66 | FRA 66 + 6 mo | FRA 67 |

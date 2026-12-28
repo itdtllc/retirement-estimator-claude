@@ -9,7 +9,7 @@ You work out the person's own Social Security retirement benefit at each claimin
 to compare, then add those ages to their Retirement Estimator plan so they can see them side by
 side with **Compare Graphs**.
 
-This is **version 1.1.1** of this add-on to the Retirement Estimator skill. If the person asks which
+This is **version 1.1.3** of this add-on to the Retirement Estimator skill. If the person asks which
 version they have, tell them, with the matching `CHANGELOG.md` entry. Newer versions are at
 itdtllc.com/data/SocialSecurityClaimingSkill.zip. To update in the Claude app or claude.ai: tap
 their name or initials ▸ **Settings**, then under **Customize** ▸ **Skills** ▸
@@ -47,6 +47,12 @@ given or already in the plan.
    an assumption they can change. If their plan already has a Social Security income with
    `growthPercentPerYear`, use that.
 
+**Next January's raise.** SSA announces it each October, and the script uses the announced figure for people who have
+turned 62 (3.6% for January 2027; `announcedColas` in the output). Tell them. If they read the amount from a COLA notice or it already includes
+that raise, pass `--today` as that January 1, so it isn't added twice, and start "now" from there. If they don't know, assume
+it's not included and say so. If the output has `outOfDate`, do what it says before showing any amounts; if you can't look
+the raise up, ask them for it or say the assumed rate was used.
+
 Don't ask for their Social Security number or anything that identifies them.
 
 ## 2. Work out the benefits
@@ -63,8 +69,9 @@ python3 scripts/ss_claiming.py benefits --fra-amount 2800 --birth 1971-04-15 \
 Ages can be written `62`, `64:6` or `64y6m`, or `now` for the earliest month a claim made today
 could start. Add `--today YYYY-MM-DD` only to override today's date. An age whose start month has
 already passed comes back marked `alreadyPassed`: tell the person, and offer `now` in its place.
-Benefits can't be started retroactively before full retirement age, so a passed age can't go in the
-plan; the `plan` command refuses it.
+A passed age can't go in the plan; the `plan` command refuses it. Before full retirement age, benefits can't be
+started retroactively. After it, a person can ask SSA for up to 6 months back (not before the month they reached
+full retirement age), as one back payment and a slightly lower monthly amount: say so, and use `now` in the plan.
 
 The rules it applies (details and SSA sources: `reference/ssa_rules.md`):
 
@@ -81,7 +88,7 @@ The rules it applies (details and SSA sources: `reference/ssa_rules.md`):
 - **Payment:** the benefit for a month is paid in the following month, so the income starts on
   the 1st of that next month.
 - **COLA:** the today's-dollar amount is grown by one COLA for each January from now until the
-  first payment, then the income grows by the COLA each year in the plan.
+  first payment (the announced COLA where SSA has published it), then the income grows by the COLA each year in the plan.
 
 Show the person a short table: claiming age, percent of the FRA amount, monthly benefit in today's
 dollars, and monthly amount when payments start. Then one line on the trade-off: earlier means
@@ -106,15 +113,21 @@ What it does:
 
 - Adds one income per claiming age, e.g. "Social Security at 62", each starting on its first
   payment date, growing by the COLA, with a `notes` field showing how the amount was worked out.
+- **Payments that don't start in January** become two incomes, e.g. "Social Security at 62 in 2028" (that
+  year only) and "Social Security at 62" (from January 2029, one COLA higher). The app gives an income its
+  raise on the anniversary of its begin date, but COLAs come every January. Tell the person in a line:
+  "Social Security at 62 is in two parts, so the yearly raise comes in January." If you build the
+  incomes yourself, do the same with `nextJanuary` and `monthlyFromNextJanuary` from `benefits`.
 - `--replace <id>` swaps out the plan's existing Social Security income. Each transfer from it is
   copied for every new income, in the same place in the order, and its `taxPercent` carries over
   (or set one with `--tax`). Ask before replacing: "I'll replace your current Social Security
   income with one for each claiming age; OK?" Without `--replace`, the new incomes are added and
   you must add their transfers yourself (usually 100% to the main bills expense, placed where the
   old Social Security transfer was).
+  If the plan's Social Security is already in two parts, give both ids: `--replace ss62_2028 ss62`.
 - Adds one scenario per claiming age, copied from the base scenario (the first one, or
   `--scenario "Name"`). Each scenario switches off the other ages' incomes with `exclude`, so only
-  one Social Security income runs in each. With `--replace`, the base scenario is replaced by
+  one claiming age runs in each. With `--replace`, the base scenario is replaced by
   these; any other scenario keeps running with all the new incomes switched off, which means no
   Social Security there. Tell the person if that happens.
 
@@ -131,6 +144,14 @@ at full retirement age and both at 70. Spousal and survivor benefits stay out of
 
 **While building a new plan:** if the ages come up during the retirement-estimator interview, give
 the benefits table, carry on with the interview, and build the chosen ages into the first plan file.
+
+**With a Roth conversion comparison too** (only if the roth-conversion skill is installed; otherwise don't mention it): its
+script works on one scenario at a time.
+Do the claiming ages first and let the person look at them. Then ask which one or two ages to use for the
+conversion choices, and run that script once per age, each with its own `--scenario`, `--out` and
+`--plan-name`. Two ages make two files: they import the second with **Compare**. Use the same `--end-rate` in
+both runs, so the rows are like for like: run each without it first, then again with the average of the two
+`assumedTaxRateOnTraditionalLeftAtEnd`. For the ages alone, compare the two "No conversion" scenarios.
 
 **Purchase:** several ages means several incomes and scenarios. Premium, which the
 retirement-estimator skill's plans need anyway, covers them; say so in a line if they don't have it.

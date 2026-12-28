@@ -6,7 +6,7 @@
     {"id": "ss", "name": "Social Security", "amount": 3000, "every": "month", "growthPercentPerYear": 2.5}
   ],
   "investments": [
-    {"id": "k401", "name": "401(k)", "balance": 500000, "returnPercentPerYear": 7, "compound": "month"},
+    {"id": "k401", "name": "401k", "balance": 500000, "returnPercentPerYear": 7, "compound": "month"},
     {"id": "sav", "name": "Savings", "balance": 20000, "returnPercentPerYear": 3, "compound": "month",
      "taxOnGrowthPercent": 12}
   ],

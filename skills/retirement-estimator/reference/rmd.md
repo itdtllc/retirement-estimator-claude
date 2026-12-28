@@ -1,10 +1,11 @@
 # Required minimum distributions (RMDs)
 
-US rules for traditional (pre-tax) 401(k)s and IRAs. Roth IRAs and, since 2024, Roth 401(k)s have
+US rules for traditional (pre-tax) 401(k)s, 403(b)s and IRAs. Roth IRAs and, since 2024, Roth 401(k)s have
 no RMDs during the owner's life.
 
 - **Starting age:** 73 if born 1951–1959; 75 if born 1960 or later. Someone born before 1951 is
   already taking them.
+  (Born in 1959: the law names both 73 and 75; 73 is the IRS's proposed rule. Say so if it matters to them.)
 - **Each year's RMD** = the account's balance on December 31 of the year before ÷ the factor for the
   age the person turns that year (IRS Uniform Lifetime Table, below).
 - The first RMD may wait until April 1 of the next year, but then two come out that year. Plans
@@ -12,17 +13,24 @@ no RMDs during the owner's life.
   they ask.
 - Not covered here: inherited accounts, a spouse who is the sole beneficiary and more than 10 years
   younger (a different table), and still-working exceptions. Say so and suggest a tax advisor if
-  one applies.
+  one applies. Count the 10 years by the ages each turns in the year, not by birth dates (IRS Publication 590-B): 75 and 65
+  is not more than 10, even if the birthdays are 10 years and 4 months apart.
 
 ## Ask first
 
 When a plan has a pre-tax account and runs past the starting age, explain what an RMD is and ask
 whether they'd like an estimate included (SKILL.md §2, retirement question 10). If they say no,
-leave RMDs out of the plan and skip the check. If yes:
+leave RMDs out of the plan and skip the check, but say that the account can then look larger than it
+will be. Don't tell them the RMDs are covered by its withdrawals unless you've compared the years: an
+account that comes late in the drawdown order may pay nothing for years after RMDs start. If they don't know,
+include the estimate and offer to take it out. Ask both spouses' birth years:
+the factor and the 10-year rule above need them. If they already take RMDs, ask whether this year's is done and whether the
+balance is from before or after it; the plan should start from the balance after it. If it's still to come, take it off the account
+and add what's left after tax to where it goes (usually Savings), and say you did. If yes:
 
 - **Nothing else draws from the account:** model the RMDs as transfers (below).
 - **The account already pays an expense**, a bill or a measuring expense that makes a withdrawal
-  grow (e.g. 401(k) → "401(k) Draw" → Savings, SKILL.md "route it through an expense"): send the
+  grow (e.g. 401(k) → "401k Draw" → Savings, SKILL.md "route it through an expense"): send the
   RMDs through a holding account ("When the account already pays an expense", below). Each year the
   account then pays the larger of the RMD and what it already pays, never both.
 
@@ -51,16 +59,19 @@ After the import (SKILL.md §6):
 When **no other transfer takes money out of that account**, the RMD transfers go straight to where
 the money goes. When the account already pays an expense, they go to a holding account instead
 (next section); sent straight to savings, the app would take them on top of the other withdrawals.
-It takes one transfer per year of age (28 from age 73 to 100).
+It takes one transfer per year of age (28 from age 73 to 100). If you can run scripts, let
+`scripts/rmd_transfers.py` write them (`--help` lists its options); it follows the rules below.
 
 - The account: `"compound": "month"`.
 - One transfer per age, from the account to where the money goes (usually taxable Savings):
   `"every": "month"`, `"begin": "<year>-01-01"`, `"end": "<year>-12-31"` for the year the person
   turns that age, and `"percent"` from the table for the account's return (columns are its
-  `returnPercentPerYear`; for another return, use the formula below).
+  `returnPercentPerYear`; for a return between two columns, interpolate, or use the formula below).
 - Name them "RMD 73", "RMD 74", and so on, and keep them in age order.
-- End the scenario on December 31 of the year they turn 100 (not their birthday), so the last
-  RMD year is complete. For a couple, that's the account owner's 100th year.
+- End the scenario on December 31 of the year they turn 100, or of the last year if they chose an
+  earlier age (not their birthday), so the last RMD year is complete. For a couple, that's the account owner's 100th year.
+  If they chose a later end (the younger one's 95th year, say), add a transfer for each year up to it: the table goes
+  to 110. Without them the RMDs stop at 100 while the plan runs on.
 - Tax: `"taxPercent"` with `"taxMode": "subtract"`. The account gives up exactly the RMD and the
   destination gets the RMD minus the tax.
 - Checked in the app (2026-10-01, 7% column): the yearly total matched the true RMD within 0.01% at
@@ -81,13 +92,18 @@ holding account that pays the same expenses first:
    that isn't spent stays there. Set it up from what the plan already shows, rather than asking:
    - **Return, compounding and tax on growth:** copy the account where the plan already puts money
      taken from the pre-tax account; RMD money not spent would land there too. E.g. 401(k) →
-     "401(k) Draw" → Savings: copy Savings. If the account pays bills directly, copy the plan's
+     "401k Draw" → Savings: copy Savings. If the account pays bills directly, copy the plan's
      taxable savings or investment account. Only if there's none, use the pre-tax account's return
      with the RMD's tax rate on growth.
+     If the copied account has a tax on withdrawals instead of on growth, give the holding account
+     `taxOnGrowthPercent` 12 and say it's your assumption; its own transfers stay untaxed.
    - **Dates and naming:** like the plan's other accounts (usually no dates, so it follows each
      scenario), and include it in every scenario that has the RMDs.
    - **An existing taxable account that pays nothing** (e.g. a brokerage only growing) can be the
      holding account instead of a new one.
+   - **"Put the extra in my savings", when savings pays bills:** still use a new account, e.g. "RMD Savings", with
+     savings' return and tax, spent right after it. Say: "It can be the same bank account; the plan keeps RMD money on
+     its own line." Add both balances when you quote their savings.
    State these in one line ("RMD money you don't need goes to a new RMD Brokerage that earns 2% with
    15% tax on its growth, like your savings") and change them if asked.
 2. **The RMD transfers** (above) go from the pre-tax account into it, at the top of the priority list.
@@ -96,11 +112,19 @@ holding account that pays the same expenses first:
    `percent` 100, no tax (the RMD was taxed when it left the account), placed **right before** the
    pre-tax account's own transfer to that expense.
 4. **Bills paid by accounts that can run dry** (e.g. only Savings pays them): add a transfer from the
-   holding account to each, `percent` 100, after the bill's other transfers. Otherwise its money sits
+   holding account to each, `percent` 100, right after the taxable accounts and before the first pre-tax
+   account that pays the bill (last if none does). Otherwise its money sits
    unused while a bill goes unpaid, and Monte Carlo counts a failure (SKILL.md §3, "An account that
    never pays bills").
 5. **Change nothing else.** The account's own transfers, a measuring expense and its tax top-up keep
    their dates, percents, tax and order. Don't end them.
+
+**A fixed withdrawal straight to the bills, with savings spent before more of the account** ("$1,500 a month from my
+IRA, then savings, then the IRA again"): the account pays the bills at two places in the order, so step 3 can't
+work as it is. Turn the fixed withdrawal into a measuring expense and say so: an expense "IRA Draw" of that amount, paid by the holding
+account first, then the IRA (with its tax), then the later accounts; "IRA Draw" → Savings 100%; then each bill is
+paid by Savings, the holding account, the IRA, and the later accounts. Otherwise the plan takes the RMD **and** the usual
+withdrawal ($45,800 instead of $24,700 in a test plan). Checked in the app (2026-12-25).
 
 A transfer into an expense never pays more than the expense still owes. So the RMD money pays first,
 and the account's own transfer pays only what's left: each year the account pays the larger of the
@@ -110,19 +134,31 @@ bill paid directly. Two details:
 
 - In a year the RMD is smaller, it counts toward the expense after its tax, so the account pays its
   usual amount plus the tax on the RMD part (at 12%, about $12,000 more on a $100,000 RMD).
+- When the account pays anything else during the year, its RMD transfers come out a little below the true
+  RMD, because the monthly percent is of a shrinking balance. Check the account's **total** for the year.
 - When the holding account pays a measuring expense, savings receives the full amount instead of the
   amount after tax; the tax was paid on the RMD.
 
 Tell the person in plain words, without asking them to pick a method: "Each year your 401(k) pays
 whichever is larger: your RMD or your usual withdrawal. RMD money you don't need is kept in a new
-account, RMD Brokerage." Before writing the file, give the first RMD year's estimate next to the
-usual amount that year (grown by its yearly increase). The app's transfer form will show "Percent
+account, RMD Brokerage." If the first RMD is within about three years, give that
+year's estimate next to the usual amount that year (grown by its yearly increase) before writing the file. If it's further off, don't
+project it yourself; read it from the app after the import. The app's transfer form will show "Percent
 transfers from "401(k)" total …%"; that's expected: it adds up every RMD percent and the 100% to the
 expense, but only one RMD runs each year and a transfer to an expense never pays more than it owes.
 
 After the import, check it with a CSV report: from the first RMD year, the account's yearly total out
 (the RMD plus its own transfers, amounts including tax) is the larger of the two, and nothing is
 unpaid.
+
+**The account isn't the last one in the drawdown order:** add each later account as a payer of the
+measuring expense, after the account's own transfer, in drawdown order and with its own tax. Otherwise the
+expense shows unpaid once this account is empty, and Monte Carlo counts a failure though the later accounts
+still have money. In a test plan (2026-12-25) that showed 45% instead of 65%.
+
+**Two pre-tax accounts:** each gets its own RMD transfers from its own balance (and its owner's age for a couple).
+They can share one holding account. In the drawdown order it goes right after the taxable accounts and before
+the first pre-tax account.
 
 **Two owners, one account item:** if a couple's pre-tax accounts are one investment item and they
 ask to treat it as one person's, use that person's birth year. It's exact if one person owns it
@@ -179,3 +215,13 @@ Monthly `percent` for each age, by the account's yearly return:
 | 98 | 7.3 | 1.2030 | 1.1975 | 1.1920 | 1.1865 | 1.1812 | 1.1759 |
 | 99 | 6.8 | 1.2982 | 1.2922 | 1.2862 | 1.2803 | 1.2745 | 1.2688 |
 | 100 | 6.4 | 1.3860 | 1.3795 | 1.3731 | 1.3668 | 1.3606 | 1.3544 |
+| 101 | 6.0 | 1.4865 | 1.4795 | 1.4726 | 1.4658 | 1.4591 | 1.4525 |
+| 102 | 5.6 | 1.6027 | 1.5952 | 1.5877 | 1.5804 | 1.5731 | 1.5660 |
+| 103 | 5.2 | 1.7388 | 1.7306 | 1.7225 | 1.7144 | 1.7065 | 1.6987 |
+| 104 | 4.9 | 1.8571 | 1.8483 | 1.8396 | 1.8310 | 1.8225 | 1.8141 |
+| 105 | 4.6 | 1.9927 | 1.9832 | 1.9739 | 1.9646 | 1.9555 | 1.9464 |
+| 106 | 4.3 | 2.1499 | 2.1396 | 2.1294 | 2.1194 | 2.1095 | 2.0997 |
+| 107 | 4.1 | 2.2693 | 2.2584 | 2.2476 | 2.2370 | 2.2264 | 2.2161 |
+| 108 | 3.9 | 2.4029 | 2.3913 | 2.3798 | 2.3685 | 2.3573 | 2.3462 |
+| 109 | 3.7 | 2.5533 | 2.5409 | 2.5286 | 2.5165 | 2.5045 | 2.4927 |
+| 110 | 3.5 | 2.7239 | 2.7106 | 2.6975 | 2.6845 | 2.6716 | 2.6590 |

@@ -52,13 +52,16 @@ Checked in the app (2026-10-14): the account was within $15 of $0 at the target 
 ## 3. Build the plan
 
 - Every item and the scenario **begin on the same date**: the month of the next withdrawal. An
-  account's `balance` is its value on its begin date, so the begin date must be today's.
-- The scenario ends on the target month.
+  account's `balance` is its value on its begin date. If that is a few days away, use today's balance and say so.
+- The scenario ends on the last day of the target month.
+- **Only the withdrawal, no bills** ("raise my withdrawal 2.5% a year"): run the script with `--income 0` and
+  the raise as `--inflation`. The expense is then the withdrawal after tax; name it "IRA Withdrawal" and
+  say in its `notes` that it isn't a bill.
 - One spending expense at the solved amount, growing with inflation.
 - Transfers in this order: other income → spending first, then the account → spending with the
   withdrawal tax (`taxMode: "add"`).
 - A traditional IRA or 401(k) at RMD age: check the withdrawals against the RMD
-  (`reference/rmd.md`). A spend-down usually withdraws more than the RMD; say so in a line.
+  (`reference/rmd.md`). A spend-down usually withdraws more than the RMD; say so in a line. If they declined RMDs, skip this.
 
 ## 4. Tell them
 

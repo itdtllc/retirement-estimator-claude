@@ -86,19 +86,21 @@ Reports are often 150–250 KB. Don't read the whole file. With code:
 
 **Investment returns are per compounding period, not per year.** The app stores and shows an
 investment's rate for one compounding period: 6% a year compounded monthly is shown as
-`"0.49%","1",Monthly`. Convert it back: `returnPercentPerYear` = ((1 + p/100)^n − 1) × 100, where
+`"0.4868%","1",Monthly` (app 1.8.1 or later) or `"0.49%","1",Monthly` (earlier). Convert it back: `returnPercentPerYear` = ((1 + p/100)^n − 1) × 100, where
 `n` is the periods per year (Monthly 12, Quarterly 4, Weekly 52.18, Daily 365.24, Yearly 1; divide
-by the schedule count, e.g. every 3 months → 4). Because `p` is shown rounded (0.49% → 6.04%),
+by the schedule count, e.g. every 3 months → 4). Because `p` is shown rounded (0.4868% → 6.00%, 0.49% → 6.04%),
 round the yearly rate to the nearest 0.1% and confirm it with the person ("0.49% a month is about
 6% a year"). Income and expense increases on a 1-Yearly schedule map directly to
 `growthPercentPerYear`.
 
-**Rounded percents lose precision in a rebuild.** Transfer percents are shown to 2 decimals, so
-copying them can change a plan that used finer ones. Recompute RMD transfer percents from
+**Rounded percents lose precision in a rebuild.** From app 1.8.1, the settings rows show percents with up
+to 4 decimals: copy them as they are. Earlier reports show 2 decimals, so
+copying them can change a plan that used finer ones. For those, recompute RMD transfer percents from
 `rmd.md` (e.g. 0.3390, not 0.34) rather than copying the rounded value, and say so for any other
 percent that was rounded.
 
-Keep each item's name exactly as it appears, so the rebuilt plan looks the same in the app.
+Keep each item's name exactly as it appears, so the rebuilt plan looks the same in the app. Names can hold
+commas (and `"` written as `""`), so read the file with a CSV reader, not by splitting at commas.
 
 **Items with no date.** An item whose Begin Date or End Date is empty in the app follows the scenario,
 and the report shows the scenario's date for it. Reports from app 1.8.0 on say so in that item's own
@@ -140,8 +142,13 @@ Income". In a rebuild:
 
 ## Things to know when reading values
 
-- **Percents are displayed rounded** to 2 decimals (0.3345% shows as 0.33%), but the app calculates
-  with the full value. Check results with the amounts, not the displayed percent.
+- **Percents are displayed rounded**, but the app calculates with the full value. Settings rows show up to
+  4 decimals from app 1.8.1 (0.3345%) and 2 before that (0.33%). The percents in the dated transfer rows
+  are worked-out shares, always shown with 2. Check results with the amounts, not the displayed percent.
+- **Saving an item's form rounds its percents** to 2 decimals in app version 1.8.0 and earlier (1.8.1 keeps them exactly), even when only the
+  name or amount was changed: 0.4074% a month (5% a year) becomes 0.41% (5.03% a year). The effect is small, about 1% to 2%
+  of a balance after 30 years. If results moved a little after an edit, this may be why. For an exact rate, give a new plan
+  file, and use Update Balances instead of the form for new balances.
 - **An investment's amount on a date is after that date's transfers.** To get the balance at the
   end of the year before (for an RMD), add back that January's withdrawal: Dec 31 balance ≈
   the Jan 1 amount + Jan's "Taxed Transfer Amount From Investment".

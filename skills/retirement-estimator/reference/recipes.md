@@ -19,11 +19,11 @@ SKILL.md §3 has the general rules; these apply them.
   checker notes it as a warning, which the app's import doesn't show; the **Import Plan** shortcut
   lists warnings ("percent transfers into investments add up to more than 100%..."). If they see it
   there, it's expected and harmless.
-- **Employer match.** Its own income item, e.g. "Employer 401(k) Match": the match percent of the
+- **Employer match.** Its own income item, e.g. "Employer 401k Match": the match percent of the
   pay as its amount, the same `every`, `growthPercentPerYear` and `end` as the pay, no `taxPercent`,
   and one transfer 100% → the 401(k). It then rises with raises, stops at retirement, and doesn't
   come out of the pay.
-- **Pay every two weeks.** Enter it monthly (yearly pay ÷ 12) when it pays monthly bills or feeds a
+- **Pay every two weeks, or weekly.** Enter it monthly (yearly pay ÷ 12; weekly pay × 52 ÷ 12) when it pays monthly bills or feeds a
   monthly savings transfer, so all its transfers share one schedule (SKILL.md §3, "One source, one
   schedule").
 
@@ -61,6 +61,20 @@ SKILL.md §3 has the general rules; these apply them.
 
 ## Dates and amounts
 
+- **One-time costs and lump sums** (a roof, a car, a house sale, an inheritance). Use the schedule the
+  payer's other transfers use, begin on the date, and end **before the next due date**:
+  `{"id": "roof", "name": "New Roof", "amount": 28000, "every": "month", "begin": "2028-04-01",
+  "end": "2028-04-30"}`. It's charged once (checked in the app). Money coming in is an income written
+  the same way, with a 100% transfer into the account it goes to. Don't make it yearly: that clashes
+  with the payer's monthly transfers. Never write `end` equal to `begin`; the import refuses it.
+- **Something bought every few years** (a car every 9 years): one one-time expense for each purchase,
+  each at its own price: today's price × (1 + inflation)^years.
+- **A debt with an interest rate** (a card, a loan): the plan has no field for its interest. Work out
+  the payoff month from the balance, the monthly rate and the payment, enter the payment as an expense
+  that ends there, and add a smaller last payment as a one-time cost. Each month: balance × (1 + yearly rate ÷ 12),
+  then take off the payment. Compute it rather than estimating: $8,700 at 24% and $450 a month is 24
+  payments and a last one of $309.64, $2,409.64 of interest. Say it's your arithmetic, that it assumes no new charges, and that
+  the app shows the payments, not the balance owed.
 - **A fixed-rate mortgage** doesn't rise: no `growthPercentPerYear`, unlike the other bills.
 
 - **Costs that start later** (health insurance after retiring, Medicare, travel): ask whether the
@@ -68,6 +82,46 @@ SKILL.md §3 has the general rules; these apply them.
   start: amount × (1 + inflation)^years from the scenario's begin date (when the other bills' prices
   are set) to its start, and say so. An expense's growth only
   counts from its own begin date.
+- **Income that starts later** (Social Security, a pension): the same question. The estimates on a
+  Social Security statement are in today's dollars, so raise them: amount × (1 + yearly raise)^years to
+  the start. For Social Security, count one raise for each January from today to the first payment (June 2028, asked in
+  December 2026: two), as the claiming add-on does. From age 62, next January's is the announced raise (next item). If they give the amount they'll be paid at the start, use it as it is. Say which you
+  used. Unraised, $2,000 today at 2.5% is 39% too low after 20 years. Two things to tell them:
+  - Statement amounts assume they keep earning until they start. If they've stopped or will stop work earlier, theirs may be lower;
+    the calculator at ssa.gov can show it with no more earnings.
+  - Raises come each January. If payments start in another month, make two incomes: the first year (`end` December 31), then
+    the raised amount (one more yearly raise) from January 1 with the yearly growth. Both get the same transfers, in the same places in the order.
+- **Social Security already being paid:** SSA announces the raise each October and pays it from January: 3.6% for January 2027. For a later
+  January, look it up at ssa.gov/cola or ask them. If you're asked before January, ask whether the amount is today's or the new one. If it's today's and the plan
+  begins in January, raise it by the announced percent first. The assumed 2.5% is for the years after. The announced raise also
+  replaces the assumed one for someone who has turned 62 but hasn't started.
+  **Before or after Medicare?** Bank deposits are usually after the Medicare premium. Ask for the amount before it, raise that, and put the
+  premium in the bills. If they only know the deposit, raise the deposit, leave the premium out of the bills, and say it's an
+  estimate: the raise applies before Medicare is taken out and the premium changes too. SSA's yearly notice has the exact amount.
+  Use today's premium unless they know the new one, and say so. It can go in with the bills, or be its own expense if it should grow faster.
+- **A spouse who turns 65 during the plan:** ask what their health coverage costs now, whether it's in the bills, and what they expect
+  Medicare to cost. If they don't know, assume Medicare replaces the same cost, and say so.
+- **Comparing two retirement ages** in one file: an item's `end` is the same in every scenario, so make one
+  copy per age of everything that changes (pay, employer match, contribution, health insurance, Social Security),
+  with its transfers, named for the age ("Salary to 55"). Make one scenario per age, with `exclude` switching off the other age's
+  items. Accounts and bills are shared. Checked in the app (2026-12-25).
+- **Retiring before 59½.** Ask which accounts they'd live on until then: a 401(k) or IRA withdrawal before 59½
+  usually costs an extra 10% tax. Give the later accounts' transfers a `begin` in the month after they turn 59½, and list them in
+  the order they apply from then on. Say that a Monte Carlo run fails if the early accounts run dry
+  before that date, even with money left in the later ones.
+- **Does the pay cover it?** Compare the first year's take-home pay with contributions plus bills. If it falls
+  short, say by how much and which account covers it; that account's withdrawals may be taxed.
+- **When raises come.** `growthPercentPerYear` applies on each anniversary of the item's `begin` (the
+  scenario's begin if it has none), not every January. For a raise in another month, begin the item in
+  that month, or say when the plan raises it.
+- **A plan for N years** ends the day before the anniversary (2027-01-01 to 2031-12-31 for 5 years). The end date
+  is included, so ending on 2032-01-01 adds one more month of pay and bills.
+- **"How long does the money last?"** Say the app works that out, so the answer comes after the import. Then, on the graph,
+  have them tap the point where the last account in the spending order reaches zero: from about then, income alone pays the bills,
+  and what it doesn't cover goes unpaid. If that line never reaches zero, the money lasts to the end of the plan.
 - **Couples: when the plan ends.** End the scenario at the younger person's 100th birthday unless
   they choose otherwise, and say so. An RMD scenario ends on December 31 of the year the account's
-  **owner** turns 100 (`rmd.md`).
+  **owner** turns 100, or later if they choose (`rmd.md` says what to add). Say that the plan keeps both people's income going to the end; when one dies,
+  income usually drops. Offer that as a what-if. If one's amount at full retirement age is less than half of the other's (use the amounts before Medicare if
+  that's all they know), suggest asking SSA about a
+  spouse's benefit; the plan doesn't work it out.

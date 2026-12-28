@@ -1,6 +1,6 @@
 # Privacy Policy: Retirement Estimator for Claude
 
-Last updated: October 3, 2026
+Last updated: December 27, 2026
 
 This policy covers the **Retirement Estimator for Claude** plugin by ITDT LLC: the
 `retirement-estimator` and `social-security-claiming` skills and their scripts. The Retirement
@@ -8,9 +8,9 @@ Estimator app has its own privacy policy at https://itdtllc.com/privacy.html.
 
 ## What the plugin is
 
-The plugin is a set of instructions and reference files for Claude, plus two small Python scripts
-(`spend_down.py` and `ss_claiming.py`) that do arithmetic and read or write the plan file you're
-working on. It has no servers, no accounts, no analytics, and makes no network calls.
+The plugin is a set of instructions and reference files for Claude, plus four small Python scripts
+(`check_plan.py`, `rmd_transfers.py`, `spend_down.py` and `ss_claiming.py`) that do arithmetic and
+check, read or write the plan file you're working on. It has no servers, no accounts, no analytics, and makes no network calls.
 
 ## What ITDT LLC collects
 

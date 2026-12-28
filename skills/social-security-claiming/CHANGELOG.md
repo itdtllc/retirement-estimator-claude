@@ -3,6 +3,17 @@
 The newest version is first. This add-on works alongside the Retirement Estimator skill and has its
 own version number.
 
+## 1.1.3 (2026-12-27)
+
+- From mid October, Claude is told when the next January's announced raise is missing, and can add it.
+
+## 1.1.2 (2026-12-26)
+
+- **Yearly raises in January:** a claiming age whose payments start in another month now goes into the
+  plan as two incomes, the first year and the years after, so each cost-of-living increase
+  arrives in January, as Social Security pays it.
+- **January 2027's raise** is SSA's announced 3.6% for people who have turned 62, instead of the assumed rate.
+
 ## 1.1.1 (2026-10-26)
 
 - Steps for updating the skill now match Claude's current menus: under **Customize** ▸ **Skills**,
