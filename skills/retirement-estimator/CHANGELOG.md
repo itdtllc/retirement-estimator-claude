@@ -2,6 +2,11 @@
 
 The newest version is first. The skill's version is separate from the app's version.
 
+## 1.6.2 (2026-12-31)
+
+- **New names on Social Security statements:** Claude knows that the "Standard Monthly Benefit Age" on a newer
+  statement is the full retirement age. The Social Security add-on 1.1.4 covers all three new names.
+
 ## 1.6.1 (2026-12-31)
 
 - **Something already under way,** such as a pension paid since 2019 or a lease that began last August: Claude

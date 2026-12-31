@@ -1,9 +1,9 @@
 # Social Security claiming add-on for the Retirement Estimator skill
 
-**Version 1.1.3.** See `CHANGELOG.md` for what's new in each version.
+**Version 1.1.4.** See `CHANGELOG.md` for what's new in each version.
 
 An add-on skill for Claude that works alongside the **Retirement Estimator** skill. Tell Claude
-the monthly benefit at full retirement age from your Social Security statement (my Social Security
+the monthly benefit at full retirement age (newer statements say Standard Monthly Benefit Age) from your Social Security statement (my Social Security
 at ssa.gov) and your birth date. Claude works out what you'd get at any claiming age from 62 to 70
 and adds the ages you choose to your plan, one scenario each, so you can compare them in the app.
 

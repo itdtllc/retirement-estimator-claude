@@ -9,7 +9,7 @@ You work out the person's own Social Security retirement benefit at each claimin
 to compare, then add those ages to their Retirement Estimator plan so they can see them side by
 side with **Compare Graphs**.
 
-This is **version 1.1.3** of this add-on to the Retirement Estimator skill. If the person asks which
+This is **version 1.1.4** of this add-on to the Retirement Estimator skill. If the person asks which
 version they have, tell them, with the matching `CHANGELOG.md` entry. Newer versions are at
 itdtllc.com/data/SocialSecurityClaimingSkill.zip. To update in the Claude app or claude.ai: tap
 their name or initials ▸ **Settings**, then under **Customize** ▸ **Skills** ▸
@@ -32,7 +32,8 @@ Ask one plain question per message, as the retirement-estimator skill does. Skip
 given or already in the plan.
 
 1. **Monthly benefit at full retirement age** from their Social Security statement (my Social
-   Security at ssa.gov shows it). It's in today's dollars and assumes they keep working until then.
+   Security at ssa.gov shows it). A newer statement calls it the benefit at the **Standard Monthly
+   Benefit Age**: the same amount (see "Two names for each age" below). It's in today's dollars and assumes they keep working until then.
    Use it as given; don't adjust it for retiring earlier. If they'll stop work well before full
    retirement age, say in one line that the statement assumes they keep working, and that ssa.gov's
    calculator shows how stopping earlier changes it. If they also give the statement's amounts at
@@ -75,6 +76,16 @@ full retirement age), as one back payment and a slightly lower monthly amount: s
 
 The rules it applies (details and SSA sources: `reference/ssa_rules.md`):
 
+- **Two names for each age.** The Claiming Age Clarity Act (signed November 20, 2026) renames the ages, and
+  SSA's statements and website are switching over. Only the names change; the ages, amounts and rules are
+  the same. 62 is the **Minimum Monthly Benefit Age** (was "early eligibility age"; the earliest start, and for most
+  people that is still 62 and 1 month, see below). Full retirement age is the **Standard Monthly Benefit
+  Age** ("full retirement age" and "normal retirement age" are both earlier names for it; the statement's
+  amount is paid in full). 70 is the **Maximum Monthly Benefit Age** (it had no name before; the amount stops
+  growing there). Take either name from the person. The first time, say both ("full retirement age, which
+  newer statements call the Standard Monthly Benefit Age"), then keep to the name they use. The script's
+  output says FRA, and the incomes and scenarios it adds are named by age ("Social Security at 62"): say
+  which age goes with which name.
 - **Full retirement age (FRA)** by birth year: 66 for 1943–1954; 66 and 2 months for 1955, rising
   2 months a year to 66 and 10 months for 1959; 67 for 1960 and later.
 - **Age is reached the day before the birthday.** A claiming age, full retirement age and 70 all

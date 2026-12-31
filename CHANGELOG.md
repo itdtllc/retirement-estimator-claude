@@ -7,6 +7,11 @@ has its own version numbers, listed after it. The newest version is first in eac
 
 The newest version is first. The skill's version is separate from the app's version.
 
+### 1.6.2 (2026-12-31)
+
+- **New names on Social Security statements:** Claude knows that the "Standard Monthly Benefit Age" on a newer
+  statement is the full retirement age. The Social Security add-on 1.1.4 covers all three new names.
+
 ### 1.6.1 (2026-12-31)
 
 - **Something already under way,** such as a pension paid since 2019 or a lease that began last August: Claude
@@ -181,6 +186,13 @@ The newest version is first. The skill's version is separate from the app's vers
 
 The newest version is first. This add-on works alongside the Retirement Estimator skill and has its
 own version number.
+
+### 1.1.4 (2026-12-31)
+
+- **New names on Social Security statements.** A law signed in November 2026 renames the claiming ages: 62 is
+  the Minimum Monthly Benefit Age, full retirement age is the Standard Monthly Benefit Age and 70 is the
+  Maximum Monthly Benefit Age. Claude understands both sets of names and tells you which is which. The ages,
+  amounts and rules are the same.
 
 ### 1.1.3 (2026-12-27)
 

@@ -3,6 +3,13 @@
 The newest version is first. This add-on works alongside the Retirement Estimator skill and has its
 own version number.
 
+## 1.1.4 (2026-12-31)
+
+- **New names on Social Security statements.** A law signed in November 2026 renames the claiming ages: 62 is
+  the Minimum Monthly Benefit Age, full retirement age is the Standard Monthly Benefit Age and 70 is the
+  Maximum Monthly Benefit Age. Claude understands both sets of names and tells you which is which. The ages,
+  amounts and rules are the same.
+
 ## 1.1.3 (2026-12-27)
 
 - From mid October, Claude is told when the next January's announced raise is missing, and can add it.

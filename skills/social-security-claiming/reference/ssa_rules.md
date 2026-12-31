@@ -6,6 +6,10 @@ the regulations in 20 CFR 404.409 (full retirement age), 404.410 (reduction for 
 
 ## Full retirement age
 
+Since the Claiming Age Clarity Act (H.R. 5284, signed November 20, 2026) SSA's name for it is the **Standard
+Monthly Benefit Age**; 62 is the **Minimum Monthly Benefit Age** and 70 the **Maximum Monthly Benefit Age**.
+The law changes names only. The regulations cited here still use the earlier names.
+
 | Birth year | FRA |
 |---|---|
 | 1943–1954 | 66 |

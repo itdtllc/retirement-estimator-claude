@@ -125,6 +125,6 @@ SKILL.md §3 has the general rules; these apply them.
 - **Couples: when the plan ends.** End the scenario at the younger person's 100th birthday unless
   they choose otherwise, and say so. An RMD scenario ends on December 31 of the year the account's
   **owner** turns 100, or later if they choose (`rmd.md` says what to add). Say that the plan keeps both people's income going to the end; when one dies,
-  income usually drops. Offer that as a what-if. If one's amount at full retirement age is less than half of the other's (use the amounts before Medicare if
+  income usually drops. Offer that as a what-if. If one's amount at full retirement age (the Standard Monthly Benefit Age on newer statements) is less than half of the other's (use the amounts before Medicare if
   that's all they know), suggest asking SSA about a
   spouse's benefit; the plan doesn't work it out.
