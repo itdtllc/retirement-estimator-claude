@@ -2,6 +2,15 @@
 
 The newest version is first. The skill's version is separate from the app's version.
 
+## 1.6.1 (2026-12-31)
+
+- **Something already under way,** such as a pension paid since 2019 or a lease that began last August: Claude
+  enters today's amount with no start date, so the plan counts it from the plan's first day. A raise that comes
+  in another month gets its own start date.
+- **Rebuilding a plan from a CSV report:** from app 1.8.1's reports Claude keeps an account's yearly growth rate
+  to two decimals, so the rebuilt plan matches the report.
+- **The plan checker** points out an item that begins before its scenario.
+
 ## 1.6.0 (2026-12-27)
 
 - **Just ask.** Questions such as "Will my money last?" or "How much can I take out each month?" now start the

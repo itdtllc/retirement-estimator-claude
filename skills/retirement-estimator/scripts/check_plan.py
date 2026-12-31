@@ -242,6 +242,11 @@ class Checker:
             for i in exclude:
                 if i not in self.items:
                     self.error(place, f"exclude: '{i}' is not an income, investment or expense id")
+            for key, item in self.items.items():
+                if begin and item["begin"] and item["begin"] < begin and key not in exclude:
+                    self.warn(item["place"], f"'{item['name']}' begins {item['begin']}, before the scenario '{o.get('name')}' "
+                              f"({begin}): the app counts every period since then at the scenario's start, all at once. "
+                              "Leave the begin out and give the amount as of the scenario's start")
             out.append(dict(place=place, begin=begin, end=end, report=report))
         return out
 

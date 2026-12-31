@@ -89,12 +89,13 @@ investment's rate for one compounding period: 6% a year compounded monthly is sh
 `"0.4868%","1",Monthly` (app 1.8.1 or later) or `"0.49%","1",Monthly` (earlier). Convert it back: `returnPercentPerYear` = ((1 + p/100)^n − 1) × 100, where
 `n` is the periods per year (Monthly 12, Quarterly 4, Weekly 52.18, Daily 365.24, Yearly 1; divide
 by the schedule count, e.g. every 3 months → 4). Because `p` is shown rounded (0.4868% → 6.00%, 0.49% → 6.04%),
-round the yearly rate to the nearest 0.1% and confirm it with the person ("0.49% a month is about
-6% a year"). Income and expense increases on a 1-Yearly schedule map directly to
+round the yearly rate: **to the nearest 0.01% from a report with 4 decimals** (0.5065% → 6.2502 → 6.25; checked in the app,
+the rebuilt plan then matches to the cent, while 6.3 ended 2.4% too high after 25 years), and to the nearest 0.1% from an
+older report with 2 decimals. Confirm it with the person ("0.49% a month is about 6% a year"). If they say to use the report exactly, still write the rounded yearly rate: the app turns it back into the same rate per period. Income and expense increases on a 1-Yearly schedule map directly to
 `growthPercentPerYear`.
 
 **Rounded percents lose precision in a rebuild.** From app 1.8.1, the settings rows show percents with up
-to 4 decimals: copy them as they are. Earlier reports show 2 decimals, so
+to 4 decimals: copy them as they are (an investment's rate still becomes a yearly rate, as above). Earlier reports show 2 decimals, so
 copying them can change a plan that used finer ones. For those, recompute RMD transfer percents from
 `rmd.md` (e.g. 0.3390, not 0.34) rather than copying the rounded value, and say so for any other
 percent that was rounded.

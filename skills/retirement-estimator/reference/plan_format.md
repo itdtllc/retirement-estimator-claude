@@ -39,6 +39,11 @@ Text such as `"month"`, `"monthly"`, `"year"`, `"quarter"`, `"week"`, `"day"`, `
   before a due date, end the day before it.
 - `end` must be **later than** `begin`; the import refuses the same day. For something that happens
   once, end it before the next due date (`recipes.md`, "One-time costs and lump sums").
+- **Never give an item a `begin` before the scenario's `begin`.** The app then counts every period since that date at the
+  scenario's start, all at once: a bill begun five months early is charged five months in the first month, an income pays
+  all its earlier payments in, and an account grows from the earlier date (checked in the app, 2026-12-31). For something
+  already going on ("my pension since 2019", rent that started last August), leave `begin` out and give today's amount.
+  `check_plan.py` warns about it.
 - Start things on the **1st of a month** unless there's a reason not to (see the Transfers rules).
 
 ## Income

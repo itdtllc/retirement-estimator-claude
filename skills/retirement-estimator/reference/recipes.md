@@ -112,8 +112,11 @@ SKILL.md §3 has the general rules; these apply them.
 - **Does the pay cover it?** Compare the first year's take-home pay with contributions plus bills. If it falls
   short, say by how much and which account covers it; that account's withdrawals may be taxed.
 - **When raises come.** `growthPercentPerYear` applies on each anniversary of the item's `begin` (the
-  scenario's begin if it has none), not every January. For a raise in another month, begin the item in
-  that month, or say when the plan raises it.
+  scenario's begin if it has none), not every January. For a raise in another month, say when the plan raises it, or make
+  two items: today's amount with an `end` the day before the raise (rent $1,650 to 2027-07-31), then the raised amount with
+  its `begin` on the raise date and the yearly growth (rent $1,716 from 2027-08-01, +4%), both with the same transfers. Never
+  begin the item in that month of an earlier year: an item begun before the scenario is counted from then, all at once
+  (`plan_format.md`, "Dates").
 - **A plan for N years** ends the day before the anniversary (2027-01-01 to 2031-12-31 for 5 years). The end date
   is included, so ending on 2032-01-01 adds one more month of pay and bills.
 - **"How long does the money last?"** Say the app works that out, so the answer comes after the import. Then, on the graph,
