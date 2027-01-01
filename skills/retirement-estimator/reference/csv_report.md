@@ -158,3 +158,6 @@ Income". In a rebuild:
 - **Unpaid bills:** an expense's "Total Accumulated Expense After Payments" above $0.00 means it
   went unpaid in that period.
 - Income and transfer cells are blank in periods before an item starts.
+- **Each block has its own date row; line values up with that row, from the left.** Income, investment and expense rows end with
+  one more column, the scenario's end date, when no report date falls on it (it repeats the last value); transfer rows don't have it.
+- A 100% transfer from an income shows in "Percentage Of Income Payment" as less (90.00% with 10% tax): the share of the payment before tax.

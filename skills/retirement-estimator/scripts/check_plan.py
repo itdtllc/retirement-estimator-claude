@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Check a .financialplan file (a plan or an update file) before handing it over:  python3 check_plan.py "Retirement Plan.financialplan"
+For an update file, add the plan file it is for, to check its names against it:  python3 check_plan.py "Update 2027-04-02.financialplan" "Budget.financialplan"
 
 ERROR: the app would refuse the file. WARNING: it imports, but look at it. The rules are the app's own import rules
 (plan_format.md) plus the names its forms accept. It doesn't calculate anything: only the app shows whether the money lasts.
 """
 import json
+import os
 import re
 import sys
 from datetime import date
@@ -195,6 +197,31 @@ class Checker:
                     self.error(f"update {key}", "a name is empty")
                 self.number(values, name, f"update {key}", required=True)
 
+    def update_against(self, update, plan):
+        """The update file's names and date against the plan file it is for (the app's data may have changed since)."""
+        o = update.get("update")
+        if not isinstance(o, dict) or not isinstance(plan, dict) or "update" in plan:
+            return self.error("plan file", "the second file must be the plan the update is for")
+        def key(x):
+            return x.strip().lower() if isinstance(x, str) else None
+        def names(*kinds):
+            return {key(r.get("name")) for k in kinds for r in plan.get(k, []) if isinstance(r, dict)}
+        for field, kinds, what in (("balances", ("investments",), "an investment"), ("amounts", ("income", "expenses"), "an income or expense")):
+            values = o.get(field) if isinstance(o.get(field), dict) else {}
+            for name in values:
+                if key(name) not in names(*kinds):
+                    self.warn(f"update {field}", f"'{name}' is not {what} in the plan file; the app will list it as not matched")
+        scenarios = [r for r in plan.get("scenarios", []) if isinstance(r, dict)]
+        if isinstance(o.get("useValuesFrom"), str) and key(o["useValuesFrom"]) not in {key(r.get("name")) for r in scenarios}:
+            self.warn("update", f"'useValuesFrom': no scenario named '{o['useValuesFrom']}' in the plan file")
+        as_of = parse_date(o["asOf"]) if isinstance(o.get("asOf"), str) else None
+        undated = [r.get("name") for k in ("income", "expenses") for r in plan.get(k, []) if isinstance(r, dict) and "begin" not in r]
+        begins = {parse_date(r["begin"]) for r in scenarios if isinstance(r.get("begin"), str)} - {None}
+        if as_of and undated and any(b.day != as_of.day for b in begins):
+            self.warn("update", f"{len(undated)} items without a begin date ({', '.join(map(str, undated[:3]))}{', ...' if len(undated) > 3 else ''}) "
+                      f"will be paid or charged on {o['asOf']} and from then on that day: if one was just paid or received, adjust the "
+                      "balance (recipes.md, \"Updating on a day that isn't the bills' day\")")
+
     def item(self, kind, place, o):
         name = self.name(o, place)
         every = None
@@ -333,12 +360,21 @@ class Checker:
 
 
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3) or sys.argv[1] in ("-h", "--help"):
         sys.exit(__doc__)
+    for path in sys.argv[1:]:
+        if not os.path.isfile(path):
+            sys.exit(f"No such file: {path}")
     c = Checker()
     try:
         with open(sys.argv[1], encoding="utf-8") as f:
-            c.check(json.load(f))
+            first = json.load(f)
+        c.check(first)
+        if len(sys.argv) == 3:
+            if not isinstance(first, dict) or "update" not in first:
+                sys.exit("A second file is only for an update file: give the update file first, then its plan file.")
+            with open(sys.argv[2], encoding="utf-8") as f:
+                c.update_against(first, json.load(f))
     except ValueError as e:
         c.error("plan", f"not valid JSON: {e}")
     for text in c.errors:

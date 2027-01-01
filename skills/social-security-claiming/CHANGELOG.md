@@ -3,6 +3,11 @@
 The newest version is first. This add-on works alongside the Retirement Estimator skill and has its
 own version number.
 
+## 1.1.6 (2027-01-01)
+
+- **A first payment dated before your plan starts** no longer gets a begin date in the plan, so its payments
+  aren't counted from the earlier date all at once.
+
 ## 1.1.5 (2027-01-01)
 
 - **Still working when benefits would start?** Before full retirement age, Social Security can withhold benefits

@@ -7,6 +7,22 @@ has its own version numbers, listed after it. The newest version is first in eac
 
 The newest version is first. The skill's version is separate from the app's version.
 
+### 1.6.4 (2027-01-01)
+
+- **Updating your balances on a day your bills aren't due:** Claude now asks which pay and bills have just gone
+  through, so they aren't counted twice on the update's date.
+- **A bill that will change on a later date,** such as rent going up in July: Claude gives the steps to add it
+  after an update, with the right dates.
+- **"Show me the old plan against the new one":** Claude keeps your plan in the app and gives the changed one to
+  import with Compare.
+- **Budgets:** weekly pay stays weekly when it only goes into accounts, weekly and six-monthly bills are made
+  monthly, and retirement accounts don't pay bills for someone under 59½ unless you ask.
+- **A sum of money you name,** such as a gift or "cut by $300 a month", is used as you gave it. Only the price of
+  something bought later is raised for inflation.
+- **More defaults when you don't say:** which account pays first, raises on pay and pensions, a Medicare premium
+  taken from pay, and accounts with two owners.
+- **Checking an update file:** the checking script can compare it with its plan file.
+
 ### 1.6.3 (2027-01-01)
 
 - **A plan that starts mid-month,** such as on the 15th: required minimum distributions (RMDs) now run on that
@@ -199,6 +215,11 @@ The newest version is first. The skill's version is separate from the app's vers
 
 The newest version is first. This add-on works alongside the Retirement Estimator skill and has its
 own version number.
+
+### 1.1.6 (2027-01-01)
+
+- **A first payment dated before your plan starts** no longer gets a begin date in the plan, so its payments
+  aren't counted from the earlier date all at once.
 
 ### 1.1.5 (2027-01-01)
 

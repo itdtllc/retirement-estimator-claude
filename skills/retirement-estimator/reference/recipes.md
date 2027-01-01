@@ -23,9 +23,14 @@ SKILL.md §3 has the general rules; these apply them.
   pay as its amount, the same `every`, `growthPercentPerYear` and `end` as the pay, no `taxPercent`,
   and one transfer 100% → the 401(k). It then rises with raises, stops at retirement, and doesn't
   come out of the pay.
-- **Pay every two weeks, or weekly.** Enter it monthly (yearly pay ÷ 12; weekly pay × 52 ÷ 12) when it pays monthly bills or feeds a
+- **Pay every two weeks, or weekly.** Enter it monthly (yearly pay ÷ 12; weekly pay × 52 ÷ 12) when the pay itself pays monthly bills or feeds a
   monthly savings transfer, so all its transfers share one schedule (SKILL.md §3, "One source, one
-  schedule").
+  schedule"). With the hub (below) its only transfers go into accounts, so keep the real schedule and amount, with `begin` on a real payday
+  when the scenario doesn't begin on one.
+- **A bill on another schedule than its payer's other bills.** Make it monthly: a weekly cost × 52 ÷ 12, one due every six months ÷ 6, and say so
+  (or offer the set-aside below, one fund with a one-time expense per due date). Bills due on different days of the month from one account are all
+  charged on that account's day (the scenario's begin day): put the real due day in `notes`, and when a bill ends, choose `end` so the
+  number of payments left is right.
 - **Pay or a bill on the last day of each month.** A monthly item can't start after the 28th (not every month has
   the day). Put it on the 1st of the next month and say so; for pay that ends, count the paychecks so the last one isn't lost.
 - **A yearly bill due on February 29.** Use February 28 as its `begin`.
@@ -40,6 +45,17 @@ SKILL.md §3 has the general rules; these apply them.
   Fund" (the minimum), with the Emergency Fund last in the drawdown order. It's then used only when
   everything else is empty, so no bill shows unpaid while money is left. When their statement later
   shows one balance for both (an update file, SKILL.md §7), split it the same way and say so.
+- **When they don't say** (state each one you use, as with the defaults table in SKILL.md):
+  - *Which account pays first:* taxable accounts first (savings, then a brokerage), then pre-tax accounts (the older
+    owner's first), Roth last. In a budget for someone under 59½, retirement accounts (Roth too) pay no bills unless they ask:
+    say that a shortfall then shows as unpaid bills.
+  - *Money into an account from pay, given in dollars:* a fixed `amount` on the pay's schedule (it doesn't rise with the pay), out of the
+    take-home amount they gave.
+  - *A balance given on a payday or a bill's day:* from before that day's pay and bills.
+  - *A one-time cost's place in the order:* after the regular bills.
+  - *A raise on pay or on a pension:* none. Many pensions have no cost-of-living raise; ask if the plan is long.
+  - *Transfers from every income to every bill, or the hub below:* the hub once there are more than two incomes or
+    more than two bills; otherwise income → bills.
 - **Fewer transfers: a hub.** Send every income into Savings (after any contributions) and let the
   accounts pay the bills in drawdown order, Savings first, rather than a transfer from every income to
   every bill. This takes the place of SKILL.md §3's income → bill transfers; the result is the same. Bills that
@@ -90,7 +106,8 @@ SKILL.md §3 has the general rules; these apply them.
 - **A fixed-rate mortgage** doesn't rise: no `growthPercentPerYear`, unlike the other bills.
 
 - **Costs that start later** (health insurance after retiring, Medicare, travel): ask whether the
-  amount is today's price or the price when it starts. If it's today's, write the price at its
+  amount is today's price or the price when it starts. This is for the price of something bought later; a sum of money they name (a gift of $15,000, spending
+  "cut by $300 a month", a lump sum coming in) is used as given. If it's today's, write the price at its
   start: amount × (1 + inflation)^years from the scenario's begin date (when the other bills' prices
   are set) to its start, and say so. If they don't know, or gave it without saying, treat it as today's price. An expense's growth only
   counts from its own begin date.
@@ -112,7 +129,9 @@ SKILL.md §3 has the general rules; these apply them.
   estimate: the raise applies before Medicare is taken out and the premium changes too. SSA's yearly notice has the exact amount.
   Use today's premium unless they know the new one, and say so. It can go in with the bills, or be its own expense if it should grow faster.
 - **A spouse who turns 65 during the plan:** ask what their health coverage costs now, whether it's in the bills, and what they expect
-  Medicare to cost. If they don't know, assume Medicare replaces the same cost, and say so.
+  Medicare to cost. If they don't know, assume Medicare replaces the same cost, and say so. If their coverage comes out of
+  take-home pay, it isn't in the bills, so nothing is there to replace: ask what Medicare will cost and add it as a bill from 65 (or
+  from when the pay stops, if later). If they can't say, leave it out and say plainly that the plan has no cost for it.
 - **Comparing two retirement ages** in one file: an item's `end` is the same in every scenario, so make one
   copy per age of everything that changes (pay, employer match, contribution, health insurance, Social Security),
   with its transfers, named for the age ("Salary to 55"). Make one scenario per age, with `exclude` switching off the other age's
@@ -128,15 +147,32 @@ SKILL.md §3 has the general rules; these apply them.
   two items: today's amount with an `end` the day before the raise (rent $1,650 to 2027-07-31), then the raised amount with
   its `begin` on the raise date and the yearly growth (rent $1,716 from 2027-08-01, +4%), both with the same transfers. Never
   begin the item in that month of an earlier year: an item begun before the scenario is counted from then, all at once
-  (`plan_format.md`, "Dates").
+  (`plan_format.md`, "Dates"). A bill that changes by an amount mid-year and should keep its January raises takes three parts, as
+  for Social Security above: the old amount to the day before, the new amount to December 31, then the new amount raised once more from
+  January 1 with the yearly growth. Parts must not overlap or leave a gap. Say that the plan shows them as separate bills.
+- **A bill that will change later, in a plan that's already in the app.** The amount from now on goes in an update file's `amounts`.
+  A change on a later date can't: after the update is applied, they set the bill's End Date to the day before the change and add a
+  bill with the new amount (same payers, same places in the order; SKILL.md §7 has the steps). The new bill and its transfers begin on
+  the day of the month the payer's other transfers use, which in a plan without begin dates is the update's day (updated to April 2,
+  a rent rise "from July" begins July 2 and the old rent ends July 1; July 1 is refused). With more than one such change, rebuild
+  the plan with the new balances and import with Replace (ask first, and suggest an Export Data backup).
+- **Updating on a day that isn't the bills' day.** In a plan without begin dates, the update's date becomes the day everything
+  happens: each pay is paid and each bill charged in full on that date, and from then on that day of the month (yearly raises too).
+  Checked in the app (2027-01-01): updated to April 2, rent due on the 1st is charged again on April 2. So look at when each pay and bill really falls next. One that has just happened (rent paid yesterday, next due in a month) is repeated by the plan on the update's date: add such a bill back to the paying account's balance, take such a pay off it, and say what you changed and why. One that is due on that date or soon after needs nothing (the plan only has it a few days early). If they can't say, leave the balance as given and say the plan may be off by up to one round of pay and bills. When they have the balance from then, the
+  last day the bills were due is a simpler date to use (a recent date before today is allowed). Items with begin dates keep their days. Spending that comes out through the month counts as
+  due soon. The same goes for the begin date and balances of a plan you rebuild on such a day: begin it on the last day the bills were
+  due, with the balances worked back as above, and the bills keep their day and their raise month.
+- **"Bring it up to date and show me old against new."** Leave the plan in the app as it is and give the changed plan (new balances,
+  new amounts, its own `planName` and scenario name) to import with **Compare**; both are then on one graph from the new plan's begin.
+  Offer Replace afterwards, if they want the new one to be their plan.
 - **A plan for N years** ends the day before the anniversary (2027-01-01 to 2031-12-31 for 5 years). The end date
   is included, so ending on 2032-01-01 adds one more month of pay and bills.
 - **"How long does the money last?"** Say the app works that out, so the answer comes after the import. Then, on the graph,
   have them tap the point where the last account in the spending order reaches zero: from about then, income alone pays the bills,
   and what it doesn't cover goes unpaid. If that line never reaches zero, the money lasts to the end of the plan.
 - **Couples: when the plan ends.** End the scenario at the younger person's 100th birthday unless
-  they choose otherwise, and say so. An RMD scenario ends on December 31 of the year the account's
-  **owner** turns 100, or later if they choose (`rmd.md` says what to add). Say that the plan keeps both people's income going to the end; when one dies,
+  they choose otherwise, and say so. With RMDs in the plan, end it on December 31 of that year instead, so the last RMD
+  year is complete; each pre-tax account's RMD transfers run to that end, whoever owns it (`rmd.md` says what to add past 100). Say that the plan keeps both people's income going to the end; when one dies,
   income usually drops. Offer that as a what-if. If one's amount at full retirement age (the Standard Monthly Benefit Age on newer statements) is less than half of the other's (use the amounts before Medicare if
   that's all they know), suggest asking SSA about a
   spouse's benefit; the plan doesn't work it out.

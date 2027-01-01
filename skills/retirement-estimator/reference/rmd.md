@@ -27,7 +27,8 @@ include the estimate and offer to take it out. Ask both spouses' birth years:
 the factor and the 10-year rule above need them. If they already take RMDs, ask whether this year's is done and whether the
 balance is from before or after it; the plan should start from the balance after it. "This year's" is the RMD of the
 calendar year the balance was read in: for a plan that starts January 1 from a December balance, that is the year just
-ending, and the new year's RMD is the first one in the plan. If it's still to come, take it off the account
+ending, and the new year's RMD is the first one in the plan. When you are checking a plan that's already
+in the app and can't ask, assume this year's is done and the balance is from after it, and say so. If it's still to come, take it off the account
 and add what's left after tax to where it goes (usually Savings), and say you did. If yes:
 
 - **Nothing else draws from the account:** model the RMDs as transfers (below).
@@ -75,7 +76,8 @@ It takes one transfer per year of age (28 from age 73 to 100). If you can run sc
   `returnPercentPerYear`; for a return between two columns, interpolate, or use the formula below).
 - Name them "RMD 73", "RMD 74", and so on, and keep them in age order.
 - End the scenario on December 31 of the year they turn 100, or of the last year if they chose an
-  earlier age (not their birthday), so the last RMD year is complete. For a couple, that's the account owner's 100th year.
+  earlier age (not their birthday), so the last RMD year is complete. For a couple, the scenario has one end (`recipes.md`, "Couples: when the plan ends": December 31 of the younger person's
+  100th year, or the end they asked for) and each pre-tax account's transfers run to it, past its owner's 100 if need be.
   If they chose a later end (the younger one's 95th year, say), add a transfer for each year up to it: the table goes
   to 110. Without them the RMDs stop at 100 while the plan runs on.
 - Tax: `"taxPercent"` with `"taxMode": "subtract"`. The account gives up exactly the RMD and the

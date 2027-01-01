@@ -32,7 +32,7 @@ The files in this skill:
 - `examples/Retirement Plan Age 67.financialplan`: a complete, tested plan.
 - `CHANGELOG.md`: what changed in each version of this skill.
 
-This is **version 1.6.3** of the skill. If the person asks which version they have, or what's new,
+This is **version 1.6.4** of the skill. If the person asks which version they have, or what's new,
 tell them the version and the matching `CHANGELOG.md` entry. Newer versions are at
 itdtllc.com/data/RetirementEstimatorSkill.zip. To update in the Claude app or claude.ai: tap their name or
 initials ▸ **Settings**, then under **Customize** ▸ **Skills** ▸ **+ Add** ▸ **Upload skill**, choose
@@ -158,7 +158,7 @@ matters.
 | Tax on pay given before tax (income, state and payroll taxes together) | 22% |
 | Tax on pension given before tax | 12% |
 | Tax on Social Security given before tax | 10% |
-| Projection | retirement: from next month to age 100; budget: 2 years |
+| Projection | retirement: from next month to age 100; budget: 2 years from the 1st of next month (from today if it's the 1st or a payday) |
 
 ## 3. Turning answers into a plan
 
@@ -246,7 +246,7 @@ Put your reasoning for unusual choices in `"notes"` fields. The app ignores them
 Save the plan as `<planName>.financialplan`, e.g. `Retirement Plan.financialplan` or `Budget.financialplan`,
 following `reference/plan_format.md` exactly. It must be valid JSON.
 
-Before handing it over, run `python3 scripts/check_plan.py "<file>"` and fix what it lists (it checks update files too). It knows the app's import rules,
+Before handing it over, run `python3 scripts/check_plan.py "<file>"` and fix what it lists (update files too: add the plan file as a second argument to check the names). It knows the app's import rules,
 not whether the plan matches what they told you. If you can't run scripts, check these yourself:
 - every `from`/`to` is an `id` that exists,
 - transfers from the same source share one schedule and start day,
@@ -321,7 +321,7 @@ each step. Use the app's exact names (help §2–§3):
    Plan Summary or the graph gives an estimate). Tell them which years fall short and offer a what-if.
 
 The results come from the app's own calculations. You can't work them out yourself, so always read
-them from the app: a screenshot, the Plan Summary text, a CSV report, or what they tell you.
+them from the app: a screenshot, the Plan Summary text, a CSV report, or what they tell you. Before that, a figure from this skill's scripts or from plain arithmetic on the plan's own numbers may be given, called your estimate that the app will confirm.
 
 **Suggestion: a detailed check with a CSV report.** Offer it, don't push it. A CSV report has every item's
 settings and every period in detail, so you can check the plan closely (layout and reading tips:
@@ -379,8 +379,8 @@ with `shortcuts run`.
 "What if I retire at 65?" "What if the market returns 5%?" "What if I spend $500 more a month?"
 "What if I pay off the car loan early?"
 
-1. Copy the plan file, change only what the question changes, and give it a new `planName` and file
-   name (e.g. "Plan - Retire at 65.financialplan").
+1. Copy the plan file, change only what the question changes, and give it a new `planName`, file name
+   (e.g. "Plan - Retire at 65.financialplan") and scenario name (Compare adds "Compare" to every name). Rebuilt from a CSV first? Only the what-if is imported.
 2. Import it with **Compare**. The person keeps their plan, and both can be drawn on
    one graph (§3.4, Estimator tab ▸ Compare Graphs).
 3. Read both results and explain the difference in one or two sentences.
@@ -409,8 +409,8 @@ and expense amounts, then **Review** ▸ **Apply**. If their scenarios give diff
 highlighted ones come from the scenario picked under **Use values from**. Everything that started
 before that date moves to it, keeping payment days. An expense waits for a payer the update moves later
 (an investment's next compounding date) only when its other payers can't cover the bills until then; its
-row then says which bills aren't in the plan. Items with no begin date follow the scenario, so an undated
-yearly bill comes due on the scenario's new start and then every year on that day; the row says when.
+row then says which bills aren't in the plan. Items with no begin date follow the scenario, so every undated pay and bill
+falls on the new start and counts from that day: ask what's already paid (`reference/recipes.md`, "Updating on a day that isn't the bills' day").
 When you write a plan file with a bill that stays yearly or longer (set-aside recipe, or a source whose transfers are all
 yearly) and know its due date, give it a begin date so it keeps its day; one spread monthly (§3) gets none. Not carried forward, and named on the rows and Review: a bill's unpaid total on that date (if
 they still owe it, add it as its own expense) and pay an income received but hadn't passed on yet (if
@@ -439,7 +439,7 @@ account then, so you can point out a balance far from the plan before they apply
 check as above, with its usage note; don't require it).
 
 **A new account, income or bill can't go in an update file** (the screen lists its name as not in the
-plan), and a Merge file is no way round it: it must have its own scenario, which becomes a second
+plan; for a bill whose amount changes later, see `reference/recipes.md`, "When raises come"), and a Merge file is no way round it: it must have its own scenario, which becomes a second
 scenario in the app, and its transfers can't reach items already there. For one or two new items, give
 the person every value to enter in the app (Money ▸ Investments, Income or Expenses, then Transfers and
 **Set Transfer Priority**: a new transfer starts last, and a new order is kept only after **Done** and then
@@ -485,7 +485,7 @@ Then:
 - Don't invent numbers they didn't give. Use the stated defaults and say so.
 - Don't edit exported `.dat` files. They're encrypted; use a CSV report instead (§7).
 - Don't Replace their plan without asking.
-- Don't claim a result you haven't read from the app (or that the person hasn't told you they see).
+- Don't claim a result you haven't read from the app (or that the person hasn't told you they see); an estimate is called an estimate (§6).
 
 ## Copyright and license
 

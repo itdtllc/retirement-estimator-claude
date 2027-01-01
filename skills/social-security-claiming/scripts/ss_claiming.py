@@ -313,6 +313,13 @@ def add_to_plan(plan, result, base_scenario=None, replace_id=None, tax_percent=N
         new_ids.append(ids)
         new_incomes.append(inc)
     all_ids = [x for ids in new_ids for x in ids]
+    # A first payment before the scenario begins: the income is under way for the plan, so it gets no begin
+    # (the app would count every payment since an earlier begin at the scenario's start, all at once).
+    start = str(base.get("begin") or "")
+    start = start + "-01" if len(start) == 7 else start
+    for i in new_incomes:
+        if start and i.get("begin") and i["begin"] < start:
+            i["notes"] += f" First paid {i.pop('begin')}, before the scenario begins ({start}), so it has no begin date."
 
     if old:
         pos = incomes.index(old)

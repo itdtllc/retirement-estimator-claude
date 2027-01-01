@@ -93,7 +93,7 @@ first (the drawdown order) is set by this order.
 | `every` | | Into an expense: always the expense's schedule (don't set it). Into an investment: default is the source's schedule |
 | `taxPercent` | | Tax on the transfer |
 | `taxMode` | | `"add"` (default): the source pays the tax on top and the destination gets the full amount (401(k) withdrawal paying a bill). The tax is grossed up: 22% on $30,000 takes $38,461.54 from the source ($30,000 ÷ 0.78). `"subtract"`: the tax comes out of the transfer |
-| `name` | | Default `"<from> to <to>"` |
+| `name` | | Default `"<from> to <to>"` with the two items' names ("Savings to Rent"), not their ids |
 | `begin`, `end` | | |
 
 How the app applies a transfer (HowToUse.html §2.5, §2.7, §3.7):
@@ -169,6 +169,8 @@ the person checks them and taps **Review** ▸ **Apply** (or **Cancel**). Needs 
 - Give at least one of `balances` or `amounts`. Everything you leave out is filled in by the app from the
   plan, as on the screen.
 - Amounts are 0 or more. Unknown fields are errors, as in a plan.
+- With no begin dates in the plan, every pay and bill falls on `asOf` and then counts from that day: see `recipes.md`,
+  "Updating on a day that isn't the bills' day", before choosing the date and the balances.
 - An update file can't add an item. A new account, income or bill is entered in the app (SKILL.md, after
   "an update file"), or the plan is rebuilt and imported with Replace.
 

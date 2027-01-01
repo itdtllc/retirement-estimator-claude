@@ -9,7 +9,7 @@ You work out the person's own Social Security retirement benefit at each claimin
 to compare, then add those ages to their Retirement Estimator plan so they can see them side by
 side with **Compare Graphs**.
 
-This is **version 1.1.5** of this add-on to the Retirement Estimator skill. If the person asks which
+This is **version 1.1.6** of this add-on to the Retirement Estimator skill. If the person asks which
 version they have, tell them, with the matching `CHANGELOG.md` entry. Newer versions are at
 itdtllc.com/data/SocialSecurityClaimingSkill.zip. To update in the Claude app or claude.ai: tap
 their name or initials ▸ **Settings**, then under **Customize** ▸ **Skills** ▸
@@ -43,7 +43,7 @@ given or already in the plan.
 1. **Monthly benefit at full retirement age** from their Social Security statement (my Social
    Security at ssa.gov shows it). A newer statement calls it the benefit at the **Standard Monthly
    Benefit Age**: the same amount (see "Two names for each age" below). It's in today's dollars and assumes they keep working until then.
-   Use it as given; don't adjust it for retiring earlier. If they'll stop work well before full
+   Use it as given; don't adjust it for retiring earlier. If they'll stop work a year or more before full
    retirement age, say in one line that the statement assumes they keep working, and that ssa.gov's
    calculator shows how stopping earlier changes it. If they also give the statement's amounts at
    other ages, use the script's figures, and mention any difference of more than a few dollars.
@@ -157,8 +157,9 @@ What it does:
 their payment date; their transfers run on the plan's day. Nothing to change.
 
 **A first payment before the scenario begins** (a "now" claim in a plan that starts later in the month, say): that
-income is already under way for the plan, so leave its `begin` out, as the retirement-estimator skill says for any
-item under way; keep its `end` if it is the first of two parts.
+income is already under way for the plan, so it gets no `begin`, as the retirement-estimator skill says for any
+item under way; it keeps its `end` if it is the first of two parts. The `plan` command does this and says so in the
+item's `notes`; do the same when you build the incomes yourself.
 
 Then check the output against the retirement-estimator rules (valid JSON, every transfer's `from`
 and `to` exist), and hand it over the way that skill says.
