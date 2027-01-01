@@ -7,6 +7,19 @@ has its own version numbers, listed after it. The newest version is first in eac
 
 The newest version is first. The skill's version is separate from the app's version.
 
+### 1.6.3 (2027-01-01)
+
+- **A plan that starts mid-month,** such as on the 15th: required minimum distributions (RMDs) now run on that
+  day too.
+- **Amounts you give as bank deposits** are taken as they are, with no tax taken off again. The same goes for
+  income whose tax is already in your plan as its own bill, such as estimated tax payments.
+- **A yearly bill with a due date,** such as property tax each November: Claude spreads it over the year, tells
+  you so, and offers to put it on its date.
+- **Before you open the graph,** Claude tells you when the app will first list advisories about dates, and what
+  to tap.
+- **More everyday cases covered:** pay or a bill on the last day of each month, a yearly bill due on February 29,
+  and bills on uneven dates.
+
 ### 1.6.2 (2026-12-31)
 
 - **New names on Social Security statements:** Claude knows that the "Standard Monthly Benefit Age" on a newer
@@ -186,6 +199,15 @@ The newest version is first. The skill's version is separate from the app's vers
 
 The newest version is first. This add-on works alongside the Retirement Estimator skill and has its
 own version number.
+
+### 1.1.5 (2027-01-01)
+
+- **Still working when benefits would start?** Before full retirement age, Social Security can withhold benefits
+  while you have pay from work. Claude now always tells you when a claiming age you compare overlaps your working
+  months. The amount withheld isn't calculated.
+- **An amount read before January:** if your benefit figure is from last year, Claude adds the January raise.
+- **"Now" is named by the right age.** The age shown for starting now was one month low for most birthdays. The
+  amounts and dates were right.
 
 ### 1.1.4 (2026-12-31)
 

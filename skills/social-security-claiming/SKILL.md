@@ -9,7 +9,7 @@ You work out the person's own Social Security retirement benefit at each claimin
 to compare, then add those ages to their Retirement Estimator plan so they can see them side by
 side with **Compare Graphs**.
 
-This is **version 1.1.4** of this add-on to the Retirement Estimator skill. If the person asks which
+This is **version 1.1.5** of this add-on to the Retirement Estimator skill. If the person asks which
 version they have, tell them, with the matching `CHANGELOG.md` entry. Newer versions are at
 itdtllc.com/data/SocialSecurityClaimingSkill.zip. To update in the Claude app or claude.ai: tap
 their name or initials ▸ **Settings**, then under **Customize** ▸ **Skills** ▸
@@ -25,6 +25,15 @@ available, still do the calculation and give the table, and say the plan step ne
 Scope: the person's **own** retirement benefit only. Spousal and survivor benefits, the earnings
 test for working while claiming early, and taxation of benefits aren't calculated here. If the
 person raises one, say in a line that this skill doesn't cover it yet.
+
+**Still working and claiming before full retirement age: always say it, asked or not.** If the person (or their
+plan: a paycheck income that is still running) will have pay from work in any month of a claiming age that is
+before their full retirement age, say this with the table and again with the plan: Social Security withholds
+benefits when pay from work is above a yearly limit (the earnings test; ssa.gov, "Receiving benefits while
+working", has this year's limit), and at full retirement age it raises the monthly amount to make up for the
+months withheld. This skill doesn't calculate that, so for the months they still work, that scenario shows more
+Social Security than they would be paid. Still show the age if they want it; don't leave the sentence out
+because the plan looks fine. It doesn't apply to months after they stop work or from full retirement age on.
 
 ## 1. What you need
 
@@ -51,7 +60,9 @@ given or already in the plan.
 **Next January's raise.** SSA announces it each October, and the script uses the announced figure for people who have
 turned 62 (3.6% for January 2027; `announcedColas` in the output). Tell them. If they read the amount from a COLA notice or it already includes
 that raise, pass `--today` as that January 1, so it isn't added twice, and start "now" from there. If they don't know, assume
-it's not included and say so. If the output has `outOfDate`, do what it says before showing any amounts; if you can't look
+it's not included and say so. **From January 1 on,** the script takes that January's raise as already in the amount. Ask when
+they read it: if before January 1 (an older statement), pass `--amount-as-of` with that date (`2026-12-31` if they only
+know "last year") so the raise is added; if they can't say, take it as current and say so. If the output has `outOfDate`, do what it says before showing any amounts; if you can't look
 the raise up, ask them for it or say the assumed rate was used.
 
 Don't ask for their Social Security number or anything that identifies them.
@@ -68,7 +79,7 @@ python3 scripts/ss_claiming.py benefits --fra-amount 2800 --birth 1971-04-15 \
 ```
 
 Ages can be written `62`, `64:6` or `64y6m`, or `now` for the earliest month a claim made today
-could start. Add `--today YYYY-MM-DD` only to override today's date. An age whose start month has
+could start. Add `--today YYYY-MM-DD` only to override today's date (`--amount-as-of` is for an amount read earlier). An age whose start month has
 already passed comes back marked `alreadyPassed`: tell the person, and offer `now` in its place.
 A passed age can't go in the plan; the `plan` command refuses it. Before full retirement age, benefits can't be
 started retroactively. After it, a person can ask SSA for up to 6 months back (not before the month they reached
@@ -142,11 +153,18 @@ What it does:
   these; any other scenario keeps running with all the new incomes switched off, which means no
   Social Security there. Tell the person if that happens.
 
+**A plan that runs on another day of the month** (bills on the 15th): the Social Security incomes still begin on the 1st,
+their payment date; their transfers run on the plan's day. Nothing to change.
+
+**A first payment before the scenario begins** (a "now" claim in a plan that starts later in the month, say): that
+income is already under way for the plan, so leave its `begin` out, as the retirement-estimator skill says for any
+item under way; keep its `end` if it is the first of two parts.
+
 Then check the output against the retirement-estimator rules (valid JSON, every transfer's `from`
 and `to` exist), and hand it over the way that skill says.
 
 **Couples:** the script works out one person at a time. Run `benefits` for each, then build the
-plan's incomes, transfers and scenarios yourself; don't use `plan` for a couple (a second run reuses
+plan's incomes, transfers and scenarios yourself; don't use `plan` for a couple, also when only one of them compares ages (it names nothing by person; a second run reuses
 its ids and names). Give each income a per-person id and name (e.g. `lee_ss67`, "Lee Social Security
 at 67"), its transfers in the same place as the old Social Security's, and one scenario
 per **pair** they want to compare, with `exclude` switching off every other Social Security income.

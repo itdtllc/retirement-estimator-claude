@@ -176,7 +176,7 @@ def cola_count(today, start_year, start_month):
     return max(0, last_jan_year - first_jan_year + 1)
 
 
-def compute(pia, birth, ages, cola_pct=None, today=None):
+def compute(pia, birth, ages, cola_pct=None, today=None, amount_date=None):
     fra_y, fra_m = fra(birth)
     # Full retirement age and 70 count from the month the age is attained. Age 62 is the
     # exception: a person must be 62 for the whole month (20 CFR 404.311(a)(2)), so someone born after
@@ -185,6 +185,7 @@ def compute(pia, birth, ages, cola_pct=None, today=None):
     m70 = attain_month(birth, 70, 0)
     m62 = first_full_month(birth, 62, 0)
     today = today or date.today()
+    base = amount_date or today  # raises are counted from the day the amount was read
     rows = []
     next_month = month_index(today.year, today.month) + 1  # earliest month a new claim can start
     for age in ages:
@@ -192,8 +193,8 @@ def compute(pia, birth, ages, cola_pct=None, today=None):
             claim = max(next_month, month_index(*m62))
             if claim > month_index(*m70):
                 raise SystemExit("The person is past 70; there is no claiming age left to compare.")
-            # age in whole months at that benefit month, measured from the age-62 start month
-            n = claim - month_index(*m62) + 62 * 12
+            # age in whole months attained by that benefit month (the same count as a given age: attain_month)
+            n = claim - month_index(*attain_month(birth, 62, 0)) + 62 * 12
             years, months = n // 12, n % 12
         else:
             years, months = age
@@ -218,8 +219,8 @@ def compute(pia, birth, ages, cola_pct=None, today=None):
         if claim < next_month:
             row["alreadyPassed"] = True
         if cola_pct is not None:
-            n = cola_count(today, pay_y, pay_m)
-            factor, announced = cola_growth(birth, today, pay_y, cola_pct)
+            n = cola_count(base, pay_y, pay_m)
+            factor, announced = cola_growth(birth, base, pay_y, cola_pct)
             grown = Fraction(monthly) * factor
             if announced:
                 row["announcedColas"] = announced
@@ -230,7 +231,7 @@ def compute(pia, birth, ages, cola_pct=None, today=None):
             if pay_m != 1 and cola_pct:
                 row["nextJanuary"] = f"{pay_y + 1:04d}-01-01"
                 row["monthlyFromNextJanuary"] = round(float(
-                    Fraction(monthly) * cola_growth(birth, today, pay_y + 1, cola_pct)[0]), 2)
+                    Fraction(monthly) * cola_growth(birth, base, pay_y + 1, cola_pct)[0]), 2)
         rows.append(row)
     result = {
         "birthDate": birth.isoformat(),
@@ -240,6 +241,7 @@ def compute(pia, birth, ages, cola_pct=None, today=None):
         "fraMonthlyTodayDollars": pia,
         "colaPercentPerYear": cola_pct,
         "today": today.isoformat(),
+        "amountAsOf": base.isoformat(),
         "results": rows,
     }
     last_year = max((int(r.get("nextJanuary", r["firstPaymentDate"])[:4]) for r in rows), default=0)
@@ -370,6 +372,8 @@ def main():
         s.add_argument("--announced", nargs="+", default=[], metavar="YEAR:PERCENT",
                        help="a raise SSA has announced that this version doesn't have, e.g. 2028:3.1")
         s.add_argument("--today", default=None, help="YYYY-MM-DD (default: today)")
+        s.add_argument("--amount-as-of", default=None, metavar="YYYY-MM-DD",
+                       help="the day the FRA amount was read, if before this January 1: raises are counted from then")
     pl = sub.choices["plan"]
     pl.add_argument("--plan", required=True, help="Input .financialplan")
     pl.add_argument("--out", required=True, help="Output .financialplan")
@@ -384,7 +388,10 @@ def main():
     today = date.fromisoformat(a.today) if a.today else date.today()
     ages = [parse_age(x) for x in a.ages]
     ANNOUNCED_COLAS.update(parse_announced(x) for x in a.announced)
-    result = compute(a.fra_amount, birth, ages, a.cola, today)
+    amount_date = date.fromisoformat(a.amount_as_of) if a.amount_as_of else None
+    if amount_date and amount_date > today:
+        raise SystemExit("--amount-as-of can't be after today.")
+    result = compute(a.fra_amount, birth, ages, a.cola, today, amount_date)
     if a.cmd == "benefits":
         json.dump(result, sys.stdout, indent=2)
         print()

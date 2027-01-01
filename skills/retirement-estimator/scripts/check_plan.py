@@ -252,7 +252,7 @@ class Checker:
 
     def transfers(self, plan, scenarios):
         first_begin = scenarios[0]["begin"] if scenarios else None
-        by_source, paid, finest = {}, set(), None
+        by_source, paid, finest, starts = {}, set(), None, []
         for place, o in self.rows(plan, "transfers"):
             label = self.name(o, place, required=False)
             ids = [o.get(k).strip() if isinstance(o.get(k), str) else "" for k in ("from", "to")]
@@ -295,7 +295,10 @@ class Checker:
             if percent and src["kind"] != "investments" and src["every"] and src["every"] != every:
                 self.warn(place, f"'{src['name']}' is paid every {every_text(src['every'])} but this runs every "
                                  f"{every_text(every)}, so it pays unevenly")
-            start = begin or (dst["begin"] if dst["kind"] == "expenses" else None) or first_begin
+            own = begin or (dst["begin"] if dst["kind"] == "expenses" else None)
+            if own:
+                starts.append((own, every[1]))
+            start = own or first_begin
             by_source.setdefault(ids[0], []).append((label or f"{src['name']} to {dst['name']}", every, start))
             size = every[0] * DAYS[every[1]]
             finest = size if finest is None else min(finest, size)
@@ -319,6 +322,12 @@ class Checker:
         if not any(i["kind"] == "investments" for i in self.items.values()):
             self.warn("plan", "there are no investments, so Monte Carlo can't run")
         for s in scenarios:
+            off = sum(1 for start, unit in starts if s["begin"] and not same_day(s["begin"], start, unit))
+            if off:
+                self.warn(s["place"], f"{off} transfer{'s' if off > 1 else ''} (by begin date, or the expense's) "
+                          f"{'are' if off > 1 else 'is'} not on the day of the scenario's begin ({s['begin']}): View Graph "
+                          f"first lists {'them' if off > 1 else 'it'} as advisories, 'begin date does not align'. The dates "
+                          "are meant; tell the person to choose Continue Anyway, not Auto-Fix All")
             if s["report"] and finest and DAYS[s["report"][1]] > finest + 0.01:
                 self.warn(s["place"], "'reportBy' is less frequent than the transfers; the app will offer to change it")
 

@@ -3,6 +3,15 @@
 The newest version is first. This add-on works alongside the Retirement Estimator skill and has its
 own version number.
 
+## 1.1.5 (2027-01-01)
+
+- **Still working when benefits would start?** Before full retirement age, Social Security can withhold benefits
+  while you have pay from work. Claude now always tells you when a claiming age you compare overlaps your working
+  months. The amount withheld isn't calculated.
+- **An amount read before January:** if your benefit figure is from last year, Claude adds the January raise.
+- **"Now" is named by the right age.** The age shown for starting now was one month low for most birthdays. The
+  amounts and dates were right.
+
 ## 1.1.4 (2026-12-31)
 
 - **New names on Social Security statements.** A law signed in November 2026 renames the claiming ages: 62 is

@@ -61,7 +61,8 @@ Checked in the app (2026-10-14): the account was within $15 of $0 at the target 
 - Transfers in this order: other income → spending first, then the account → spending with the
   withdrawal tax (`taxMode: "add"`).
 - A traditional IRA or 401(k) at RMD age: check the withdrawals against the RMD
-  (`reference/rmd.md`). A spend-down usually withdraws more than the RMD; say so in a line. If they declined RMDs, skip this.
+  (`reference/rmd.md`). A spend-down usually withdraws more than the RMD; say so in a line, and don't add that file's holding
+  account unless a year comes out short (possible when the plan runs to about 100). If they declined RMDs, skip this.
 
 ## 4. Tell them
 

@@ -82,3 +82,6 @@ After full retirement age, an application can reach back up to 6 months, never t
 
 Spousal and survivor benefits, the earnings test (benefits withheld if working before FRA),
 Medicare premiums deducted from the benefit, and income tax on benefits.
+
+The earnings test is not calculated, but it must be mentioned whenever a claiming age before FRA overlaps
+months with pay from work (SKILL.md, "Still working and claiming before full retirement age").

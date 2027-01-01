@@ -25,7 +25,9 @@ will be. Don't tell them the RMDs are covered by its withdrawals unless you've c
 account that comes late in the drawdown order may pay nothing for years after RMDs start. If they don't know,
 include the estimate and offer to take it out. Ask both spouses' birth years:
 the factor and the 10-year rule above need them. If they already take RMDs, ask whether this year's is done and whether the
-balance is from before or after it; the plan should start from the balance after it. If it's still to come, take it off the account
+balance is from before or after it; the plan should start from the balance after it. "This year's" is the RMD of the
+calendar year the balance was read in: for a plan that starts January 1 from a December balance, that is the year just
+ending, and the new year's RMD is the first one in the plan. If it's still to come, take it off the account
 and add what's left after tax to where it goes (usually Savings), and say you did. If yes:
 
 - **Nothing else draws from the account:** model the RMDs as transfers (below).
@@ -33,6 +35,8 @@ and add what's left after tax to where it goes (usually Savings), and say you di
   grow (e.g. 401(k) → "401k Draw" → Savings, SKILL.md "route it through an expense"): send the
   RMDs through a holding account ("When the account already pays an expense", below). Each year the
   account then pays the larger of the RMD and what it already pays, never both.
+- **A spend-down plan** (`spend_down.md`): its withdrawal is usually above the RMD every year, so check the years and say
+  so; add the holding account only if a year comes out short.
 
 ## Check the plan against the RMDs
 
@@ -65,7 +69,9 @@ It takes one transfer per year of age (28 from age 73 to 100). If you can run sc
 - The account: `"compound": "month"`.
 - One transfer per age, from the account to where the money goes (usually taxable Savings):
   `"every": "month"`, `"begin": "<year>-01-01"`, `"end": "<year>-12-31"` for the year the person
-  turns that age, and `"percent"` from the table for the account's return (columns are its
+  turns that age (a scenario that begins on another day of the month, say the 15th: `"<year>-01-15"`,
+  so they run on the day every other transfer from the account uses; the script does this from `--begin`; for a
+  begin on the 29th to the 31st, start the scenario on the 1st of the next month), and `"percent"` from the table for the account's return (columns are its
   `returnPercentPerYear`; for a return between two columns, interpolate, or use the formula below).
 - Name them "RMD 73", "RMD 74", and so on, and keep them in age order.
 - End the scenario on December 31 of the year they turn 100, or of the last year if they chose an
@@ -130,7 +136,7 @@ A transfer into an expense never pays more than the expense still owes. So the R
 and the account's own transfer pays only what's left: each year the account pays the larger of the
 RMD and its usual amount. A larger RMD leaves the rest in the holding account; a smaller one is
 topped up by the account as before. Checked in the app (2026-10-20), for a growing withdrawal and a
-bill paid directly. Two details:
+bill paid directly. Three details:
 
 - In a year the RMD is smaller, it counts toward the expense after its tax, so the account pays its
   usual amount plus the tax on the RMD part (at 12%, about $12,000 more on a $100,000 RMD).

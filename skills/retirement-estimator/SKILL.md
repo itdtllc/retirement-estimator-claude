@@ -32,7 +32,7 @@ The files in this skill:
 - `examples/Retirement Plan Age 67.financialplan`: a complete, tested plan.
 - `CHANGELOG.md`: what changed in each version of this skill.
 
-This is **version 1.6.2** of the skill. If the person asks which version they have, or what's new,
+This is **version 1.6.3** of the skill. If the person asks which version they have, or what's new,
 tell them the version and the matching `CHANGELOG.md` entry. Newer versions are at
 itdtllc.com/data/RetirementEstimatorSkill.zip. To update in the Claude app or claude.ai: tap their name or
 initials ▸ **Settings**, then under **Customize** ▸ **Skills** ▸ **+ Add** ▸ **Upload skill**, choose
@@ -156,8 +156,8 @@ matters.
 | Bills | +3% a year inflation |
 | Tax on pre-tax withdrawals | 12% |
 | Tax on pay given before tax (income, state and payroll taxes together) | 22% |
-| Tax on pension | 12% |
-| Tax on Social Security | 10% |
+| Tax on pension given before tax | 12% |
+| Tax on Social Security given before tax | 10% |
 | Projection | retirement: from next month to age 100; budget: 2 years |
 
 ## 3. Turning answers into a plan
@@ -179,21 +179,21 @@ come out right. They come from the app's help (§ numbers refer to `HowToUse.htm
   what-if with that account added last.
 - **Every income is taxed, or is take-home.** Pay given before tax, pensions and Social Security
   get a `taxPercent` on the income item, which takes it out of each payment. Take-home pay gets none.
-  Name the tax on each income in your summary so the person can check it. (A tax on the whole
-  paycheck also taxes the part going to a pre-tax 401(k); say so if their contribution is large.)
+  An amount given as what reaches the bank, or income whose tax is in the plan as its own bills, gets no default tax (`reference/recipes.md`,
+  "Deposits and tax paid separately"). Name each income's tax in your summary. (A tax on the whole paycheck also taxes the part going to a pre-tax 401(k); say so if large.)
 - **Pre-tax withdrawals:** put `taxPercent` on the transfer out of the 401(k)/IRA with
   `taxMode: "add"`. The account pays the tax on top and the bill is paid in full (§2.5). A Roth
   account gets no tax.
 - **One source, one schedule** (§2.6). Every transfer from the same source must use the same
   schedule and start on the same day. If Savings pays both monthly bills and a yearly property tax,
-  make the property tax monthly (÷ 12), the default, or see the set-aside recipe. The import stops if this is broken.
+  make the property tax monthly (÷ 12), the default even with a due date given: say it's spread and offer the set-aside recipe. The import stops if this is broken.
 - **Life events are dates.** Retirement is the paycheck's `end` date. Social Security's `begin` is the
   first payment: the month after the claiming month. A mortgage's `end` is its payoff date. Contributions stop at retirement.
 - **Contributions while working:** a percent transfer from the paycheck into the account (into an
   investment there's no cap, so the full percent moves). Or use `contribution` for money that comes
   from outside the plan.
-- **Pay left over after bills:** money an income doesn't transfer stays in the income and never
-  reaches an account. If pay is more than spending, add income → 100% → the savings account,
+- **Income left over after bills** (pay, a pension, Social Security): money an income doesn't transfer stays in the income and never
+  reaches an account. If an income is more than what it pays, add income → 100% → the savings account,
   listed after the income's bill transfers. It moves only what's left each period (a percent from
   an income is of what's left after earlier transfers, §2.7). Same schedule and start day as the
   bill transfer.
@@ -411,8 +411,8 @@ before that date moves to it, keeping payment days. An expense waits for a payer
 (an investment's next compounding date) only when its other payers can't cover the bills until then; its
 row then says which bills aren't in the plan. Items with no begin date follow the scenario, so an undated
 yearly bill comes due on the scenario's new start and then every year on that day; the row says when.
-When you write a plan file and know a yearly or longer bill's due date, give it a begin date so it keeps
-its day. Not carried forward, and named on the rows and Review: a bill's unpaid total on that date (if
+When you write a plan file with a bill that stays yearly or longer (set-aside recipe, or a source whose transfers are all
+yearly) and know its due date, give it a begin date so it keeps its day; one spread monthly (§3) gets none. Not carried forward, and named on the rows and Review: a bill's unpaid total on that date (if
 they still owe it, add it as its own expense) and pay an income received but hadn't passed on yet (if
 they still have it, add it to an account's balance). **Undo** on the confirmation puts it back, but only there, so suggest an **Export Data** backup first. A
 scenario with transfer conflicts is listed in red and blocks the update (a Configuration date advisory

@@ -4,6 +4,9 @@
 python3 rmd_transfers.py --from ira --to rmdsav --birth-year 1956 --return 5.5 --tax 12 \
     --begin 2027-01-01 --end 2058-12-31
 
+--begin is the scenario's begin. Its day (1 to 28) is the day of every transfer: a plan that starts on
+February 15 gets RMD transfers from January 15 of each year.
+
 Prints a JSON list: one monthly transfer per year of age, to paste into "transfers" in the right place
 (before the account's own transfers). --return is the account's returnPercentPerYear. Uses the IRS Uniform Lifetime Table
 (Publication 590-B, Appendix B, Table III).
@@ -20,7 +23,7 @@ FACTORS = dict(zip(range(73, 121), [
 
 
 def monthly_percent(factor, yearly_return):
-    """The percent that, taken on the 1st of 12 months with growth after each, adds up to balance / factor."""
+    """The percent that, taken once in each of 12 months with growth after each, adds up to balance / factor."""
     growth = (1 + yearly_return / 100) ** (1 / 12)
     low, high = 0.0, 1.0
     for _ in range(100):
@@ -41,7 +44,7 @@ def transfers(source, to, birth_year, yearly_return, tax, begin, end, label="RMD
     out = []
     for year in range(max(begin.year, birth_year + start_age(birth_year)), end.year + 1):
         age = year - birth_year
-        first, last = max(begin, date(year, 1, 1)), min(end, date(year, 12, 31))
+        first, last = max(begin, date(year, 1, begin.day)), min(end, date(year, 12, 31))
         if last <= first:
             continue
         t = {"from": source, "to": to, "name": f"{label} {age}",
@@ -66,13 +69,17 @@ def main():
     o = a.parse_args()
     if o.end <= o.begin:
         a.error("--end must be after --begin")
-    if o.begin.day != 1:
-        a.error("--begin must be the 1st of a month, so every transfer from the account starts on the same day")
+    if o.begin.day > 28:
+        a.error("--begin must be on day 1 to 28: the RMD transfers run every month on the scenario's day, and "
+                "not every month has a 29th, 30th or 31st. Start the scenario on the 1st of the next month.")
     out = transfers(o.source, o.to, o.birth_year, o.ret, o.tax, o.begin, o.end, o.label)
     if not out:
         print(f"No RMD years: they start in {o.birth_year + start_age(o.birth_year)}.", file=sys.stderr)
     if o.end < date(o.end.year, 12, 31):
         print("Note: the last year isn't complete, so its RMD isn't either. End the scenario on December 31.", file=sys.stderr)
+    if o.begin.day != 1 and out:
+        print(f"Note: the scenario begins on day {o.begin.day}, so each year's transfers begin on January "
+              f"{o.begin.day}, the day every other transfer from the account uses.", file=sys.stderr)
     if o.begin.month != 1 and out and out[0]["begin"] == str(o.begin):
         print("Note: the first year is partial. Its transfers take the monthly percent for the months left; ask what has "
               "already been taken this year.", file=sys.stderr)

@@ -26,6 +26,12 @@ SKILL.md §3 has the general rules; these apply them.
 - **Pay every two weeks, or weekly.** Enter it monthly (yearly pay ÷ 12; weekly pay × 52 ÷ 12) when it pays monthly bills or feeds a
   monthly savings transfer, so all its transfers share one schedule (SKILL.md §3, "One source, one
   schedule").
+- **Pay or a bill on the last day of each month.** A monthly item can't start after the 28th (not every month has
+  the day). Put it on the 1st of the next month and say so; for pay that ends, count the paychecks so the last one isn't lost.
+- **A yearly bill due on February 29.** Use February 28 as its `begin`.
+- **Bills on uneven dates** (estimated taxes on April 15, June 15, September 15 and January 15): no schedule fits. Either
+  spread the year's total monthly (the default), or, when the dates matter, make each payment a one-time expense with its
+  date as `begin`, fed by a monthly set-aside as in "A yearly bill on its own due date" below. Say which you did.
 
 ## Accounts
 
@@ -41,10 +47,16 @@ SKILL.md §3 has the general rules; these apply them.
   spending + property tax ÷ 12 + insurance ÷ 12 as "Living Expenses"); list what it includes in its
   `notes` and in your summary, so later changes (and update files) use the combined amount.
 
+- **Deposits and tax paid separately.** An amount given as what reaches the bank (a deposit, "after Medicare",
+  "after withholding") is take-home: no `taxPercent`, whatever the defaults table says for pensions and Social
+  Security. If it isn't clear whether tax is already out, ask. If the plan has their income tax as its own bills
+  (estimated tax payments, say), don't also take the default tax off the incomes and interest those bills
+  cover: that counts it twice. Say in your summary which incomes have no tax and why.
+
 - **A yearly bill on its own due date.** Every transfer from one account must share a schedule
   (help §2.6), so when Savings also pays monthly bills, a yearly bill is normally spread monthly
-  (÷ 12). When the due month matters to the person (e.g. to see December's property tax in the
-  graph), give it its own fund instead. List these transfers in this order, after Savings' other
+  (÷ 12), also when they gave the due date: say it is spread and offer this recipe. When the due month
+  matters to the person (e.g. to see December's property tax in the graph), give it its own fund instead. List these transfers in this order, after Savings' other
   bill transfers:
   1. Savings → 100% → a monthly expense "Property Tax Set-Aside" (begins with the scenario).
   2. Set-Aside → 100% → an investment "Property Tax Fund" (0% return, so it holds exactly what's
@@ -80,7 +92,7 @@ SKILL.md §3 has the general rules; these apply them.
 - **Costs that start later** (health insurance after retiring, Medicare, travel): ask whether the
   amount is today's price or the price when it starts. If it's today's, write the price at its
   start: amount × (1 + inflation)^years from the scenario's begin date (when the other bills' prices
-  are set) to its start, and say so. An expense's growth only
+  are set) to its start, and say so. If they don't know, or gave it without saying, treat it as today's price. An expense's growth only
   counts from its own begin date.
 - **Income that starts later** (Social Security, a pension): the same question. The estimates on a
   Social Security statement are in today's dollars, so raise them: amount × (1 + yearly raise)^years to
@@ -90,9 +102,9 @@ SKILL.md §3 has the general rules; these apply them.
   - Statement amounts assume they keep earning until they start. If they've stopped or will stop work earlier, theirs may be lower;
     the calculator at ssa.gov can show it with no more earnings.
   - Raises come each January. If payments start in another month, make two incomes: the first year (`end` December 31), then
-    the raised amount (one more yearly raise) from January 1 with the yearly growth. Both get the same transfers, in the same places in the order.
+    the raised amount (one more yearly raise) from January 1 with the yearly growth. Both get the same transfers, in the same places in the order (leave out a transfer whose own dates never overlap that part's).
 - **Social Security already being paid:** SSA announces the raise each October and pays it from January: 3.6% for January 2027. For a later
-  January, look it up at ssa.gov/cola or ask them. If you're asked before January, ask whether the amount is today's or the new one. If it's today's and the plan
+  January, look it up at ssa.gov/cola or ask them. If you're asked before January, ask whether the amount is today's or the new one (if they can't say, take it as today's and say so). Asked in January or later, it is the current amount unless they say it's last year's. If it's today's and the plan
   begins in January, raise it by the announced percent first. The assumed 2.5% is for the years after. The announced raise also
   replaces the assumed one for someone who has turned 62 but hasn't started.
   **Before or after Medicare?** Bank deposits are usually after the Medicare premium. Ask for the amount before it, raise that, and put the
