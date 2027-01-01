@@ -2,6 +2,13 @@
 
 The newest version is first. The skill's version is separate from the app's version.
 
+## 1.6.6 (2027-01-01)
+
+- **Paying a loan off early with one payment:** Claude adds the payoff as a one-time cost in place of that
+  month's regular payment and ends the loan there.
+- **A savings balance from a few days after the plan's start date** is used as you gave it.
+- **When a rebuilt plan moves your yearly raises,** Claude tells you the new month and offers to keep the old one.
+
 ## 1.6.5 (2027-01-01)
 
 - **A plan rebuilt partway through the month:** Claude now says that yearly raises count from the plan's new
