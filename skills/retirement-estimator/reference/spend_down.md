@@ -30,9 +30,9 @@ python3 scripts/spend_down.py --balance 380000 --return 7 --start 2026-11-01 --e
   --income 2600 --income-growth 2.5 --income-tax 10 --inflation 3 --withdrawal-tax 12
 ```
 
-`--start` is the month of the next withdrawal; `--end` is the target month; `--target 50000`
-leaves a reserve. It prints the monthly spending, this month's withdrawal (tax included), and the
-balance year by year. `--spending 4500` checks a given level instead. For a redo that goes into the
+`--start` is the date of the next withdrawal (the plan's begin); `--end` is the plan's end, the last day of the target month; `--target 50000`
+leaves a reserve. It prints the monthly spending, this month's withdrawal (tax included), the
+balance year by year, and the withdrawals by calendar year (for the RMD check). `--spending 4500` checks a given level instead. For a redo that goes into the
 app through Update Balances or an update file, add `--update-balances` only when the account has a begin date (§7).
 
 If the plan has more than one account paying bills, or other transfers, use the script for a first
@@ -55,7 +55,7 @@ Checked in the app (2026-10-14): the account was within $15 of $0 at the target 
   account's `balance` is its value on its begin date. If that is a few days away, use today's balance (or the latest statement's) and say so.
 - Cash they keep in checking as a cushion stays out of the plan unless they ask; say so. Other income on a day that fits no
   schedule (Social Security on the second Wednesday) is entered on the plan's day.
-- The scenario ends on the last day of the target month.
+- The scenario ends on the last day of the target month. A birthday early in the month can come before that month's withdrawal: say when the last one is.
 - **Only the withdrawal, no bills** ("raise my withdrawal 2.5% a year"): run the script with `--income 0` and
   the raise as `--inflation`. The expense is then the withdrawal after tax; name it "IRA Withdrawal" and
   say in its `notes` that it isn't a bill.
@@ -150,6 +150,13 @@ the update's `amounts`. Dated a day or two ahead (the withdrawal falls on a week
 **A new plan file.** Run the script without `--update-balances`. Give them an updated plan file with
 **every begin date moved to the withdrawal date** and the new balance, a new file name, and have
 them import it with **Replace** (ask first). This route also suits app versions before 1.8.0.
+
+**They want a later target age, or a reserve, at a redo:** a reserve only changes `--target`; one above what the account holds can't be reached, so say
+what it would hold at the end with no withdrawals. A later age also moves the scenario's end, which an update file and Update Balances don't change: give
+a new plan file (the third route), or have them change the scenario's End Date in the app after the update.
+
+A redo doesn't need the Monte Carlo odds or the risks of §5 and §6 again unless they ask or the target is within about a year: then say what's left
+after it (lifetime income only, and how much less a month that is).
 
 Whichever route: after the market falls, the spending and the withdrawal both go down; after it
 rises, they go up. Tell them this month's withdrawal (the script's `firstWithdrawal`), and remind

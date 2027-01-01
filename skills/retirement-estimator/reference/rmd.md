@@ -28,7 +28,7 @@ the factor and the 10-year rule above need them. If they already take RMDs, ask 
 balance is from before or after it; the plan should start from the balance after it. "This year's" is the RMD of the
 calendar year the balance was read in: for a plan that starts January 1 from a December balance, that is the year just
 ending, and the new year's RMD is the first one in the plan. When you are checking a plan that's already
-in the app and can't ask, assume this year's is done and the balance is from after it, and say so. If it's still to come, take it off the account
+in the app and can't ask, assume this year's is done and the balance is from after it, and say so. If it's still to come (and this isn't a spend-down plan, see below), take it off the account
 and add what's left after tax to where it goes (usually Savings), and say you did. If yes:
 
 - **Nothing else draws from the account:** model the RMDs as transfers (below).
@@ -38,8 +38,9 @@ and add what's left after tax to where it goes (usually Savings), and say you di
   account then pays the larger of the RMD and what it already pays, never both.
 - **A spend-down plan** (`spend_down.md`): its withdrawal is usually above the RMD every year, so check the years and say
   so; add the holding account only if a year comes out short. This year's RMD, if still to come, is not taken off the balance here: the plan's
-  withdrawals for the rest of the year count toward it, with what they already took this year, so compare the total with it (balance of last December 31 ÷ the factor; without
-  that balance, estimate from the one they gave and say the custodian's figure decides). The script's yearly rows run from the plan's begin, not January.
+  withdrawals for the rest of the year count toward it, with what they already took this year, so compare the total, tax included, with it. Use the custodian's figure for this year's RMD if they have it; otherwise the balance of last December 31 ÷ the factor (without
+  that balance, estimate from the one they gave and say the custodian's figure decides). For the later years, `scripts/spend_down.py` prints
+  `byCalendarYear`: a year is short if `withdrawn` is less than `startBalance` ÷ the factor. Its first year has only the plan's own months, and its last year may be partial.
 
 ## Check the plan against the RMDs
 
@@ -69,7 +70,9 @@ the money goes. When the account already pays an expense, they go to a holding a
 It takes one transfer per year of age (28 from age 73 to 100). If you can run scripts, let
 `scripts/rmd_transfers.py` write them (`--help` lists its options); it follows the rules below.
 
-- The account: `"compound": "month"`.
+- The account: `"compound": "month"`. The percents are for monthly growth: in an account that compounds yearly every RMD comes out about
+  2.4% low at 5.5% (checked in the app, 2027-01-01). If the plan's account compounds another way, set it to `month` with the same
+  `returnPercentPerYear`, and say so.
 - One transfer per age, from the account to where the money goes (usually taxable Savings):
   `"every": "month"`, `"begin": "<year>-01-01"`, `"end": "<year>-12-31"` for the year the person
   turns that age (a scenario that begins on another day of the month, say the 15th: `"<year>-01-15"`,

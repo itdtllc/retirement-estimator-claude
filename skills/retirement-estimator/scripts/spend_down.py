@@ -22,19 +22,28 @@ date is stored as entered: leave the flag out. For a dated account Update Balanc
 balance at the start of that day is stored with that day's interest added, so the account grows in
 the first month too. Without the flag, the solved spending leaves money over at the end.
 """
-import argparse, json, math
+import argparse, calendar, json, math
 
 
 def months_between(start, end):
-    (y1, m1), (y2, m2) = start, end
-    return (y2 - y1) * 12 + (m2 - m1) + 1  # inclusive of both months
+    """Monthly withdrawals from start to end, on the start's day of the month, both included.
+
+    The last month has none if the plan ends before that day (begun on the 15th, ended on the 10th).
+    A date without a day (2044-04) is the whole month.
+    """
+    (y1, m1, *d1), (y2, m2, *d2) = start, end
+    n = (y2 - y1) * 12 + (m2 - m1) + 1
+    if d1 and d2 and d2[0] < min(d1[0], calendar.monthrange(y2, m2)[1]):
+        n -= 1
+    return n
 
 
 def run(a, spending, detail=False):
     mrate = (1 + a.ret / 100) ** (1 / 12) - 1
     mrate *= (1 - a.growth_tax / 100)
     bal = a.balance
-    rows = []
+    rows, a.calendar = [], []
+    year0, month0 = (int(x) for x in a.start.split("-")[:2])
     for k in range(a.months):
         if k > 0 or a.update_balances:
             bal *= 1 + mrate
@@ -43,6 +52,11 @@ def run(a, spending, detail=False):
         income = a.income * (1 + a.income_growth / 100) ** year * (1 - a.income_tax / 100)
         need = max(bills - income, 0.0)
         draw = need / (1 - a.withdrawal_tax / 100)
+        if detail:  # by calendar year, to compare with the RMDs (reference/rmd.md)
+            y = year0 + (month0 - 1 + k) // 12
+            if not a.calendar or a.calendar[-1]["year"] != y:
+                a.calendar.append({"year": y, "startBalance": round(bal, 2), "withdrawn": 0.0})
+            a.calendar[-1]["withdrawn"] = round(a.calendar[-1]["withdrawn"] + draw, 2)
         bal -= draw
         if detail and (k == 0 or k % 12 == 0 or k == a.months - 1):
             rows.append({"month": k + 1, "bills": round(bills, 2), "incomeAfterTax": round(income, 2),
@@ -55,8 +69,8 @@ def main():
     p.add_argument("--balance", type=float, required=True, help="Account balance on the start date")
     p.add_argument("--return", dest="ret", type=float, required=True, help="Yearly return %%, e.g. 7")
     p.add_argument("--growth-tax", type=float, default=0, help="Tax on growth %% (0 for an IRA or 401(k))")
-    p.add_argument("--start", required=True, help="First withdrawal month, YYYY-MM-DD")
-    p.add_argument("--end", required=True, help="Last month, YYYY-MM-DD (e.g. the 90th birthday)")
+    p.add_argument("--start", required=True, help="First withdrawal date (the plan's begin), YYYY-MM-DD")
+    p.add_argument("--end", required=True, help="The plan's end, YYYY-MM-DD: the last day of the target month")
     p.add_argument("--income", type=float, default=0, help="Other monthly income before tax (e.g. Social Security)")
     p.add_argument("--income-growth", type=float, default=0, help="Yearly raise on that income %%")
     p.add_argument("--income-tax", type=float, default=0, help="Tax on that income %%")
@@ -69,12 +83,20 @@ def main():
                         "an account that has a begin date (the app adds that day's interest). Not for a new "
                         "plan file, and not for an account with no begin date")
     a = p.parse_args()
-    s = [int(x) for x in a.start.split("-")[:2]]
-    e = [int(x) for x in a.end.split("-")[:2]]
+    s = [int(x) for x in a.start.split("-")]
+    e = [int(x) for x in a.end.split("-")]
     a.months = months_between(s, e)
+    if a.months < 1:
+        p.error("there is no withdrawal between --start and --end")
 
     if a.spending is None:
-        lo, hi = 0.0, a.balance  # monthly spending bounds
+        most = run(a, 0)[0]  # the end balance with no withdrawals at all
+        if most < a.target:
+            p.error(f"the target can't be reached: with no withdrawals at all the account ends at ${most:,.2f}. "
+                    "Choose a lower --target")
+        # Upper bound: one month can spend the whole account (with a month's growth) and that month's income.
+        # Near the end of a spend-down the income is more than what's left in the account.
+        lo, hi = 0.0, a.balance * 2 + a.income  # monthly spending bounds
         for _ in range(200):
             mid = (lo + hi) / 2
             end_bal, _ = run(a, mid)
@@ -92,7 +114,7 @@ def main():
     end_bal, rows = run(a, spending, detail=True)
     print(json.dumps({"months": a.months, "monthlySpending": spending,
                       "firstWithdrawal": rows[0]["withdrawal"], "endBalance": round(end_bal, 2),
-                      "byYear": rows}, indent=2))
+                      "byYear": rows, "byCalendarYear": a.calendar}, indent=2))
 
 
 if __name__ == "__main__":

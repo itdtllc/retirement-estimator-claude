@@ -119,7 +119,9 @@ SKILL.md §3 has the general rules; these apply them.
   Social Security statement are in today's dollars, so raise them: amount × (1 + yearly raise)^years to
   the start. For Social Security, count one raise for each January from today to the first payment (June 2028, asked in
   December 2026: two), as the claiming add-on does. From age 62, next January's is the announced raise (next item). If they give the amount they'll be paid at the start, use it as it is. Say which you
-  used. Unraised, $2,000 today at 2.5% is 39% too low after 20 years. Two things to tell them:
+  used. An amount for claiming later that is just the earlier one plus the increase for waiting (8% a year after full retirement age: $1,620, then
+  $1,750 a year later) has no yearly raise in it: if the earlier amount is for its own start, add one raise for each January between the two starts, and say so. "Starting in March" when you can't ask: take March as the
+  first payment, and say so. Unraised, $2,000 today at 2.5% is 39% too low after 20 years. Two things to tell them:
   - Statement amounts assume they keep earning until they start. If they've stopped or will stop work earlier, theirs may be lower;
     the calculator at ssa.gov can show it with no more earnings.
   - Raises come each January. If payments start in another month, make two incomes: the first year (`end` December 31), then
@@ -163,7 +165,8 @@ SKILL.md §3 has the general rules; these apply them.
 - **Updating on a day that isn't the bills' day.** In a plan without begin dates, the update's date becomes the day everything
   happens: each pay is paid and each bill charged in full on that date, and from then on that day of the month (yearly raises too).
   Checked in the app (2027-01-01): updated to April 2, rent due on the 1st is charged again on April 2. So look at when each pay and bill really falls next. One that has just happened (rent paid yesterday, next due in a month) is repeated by the plan on the update's date: add such a bill back to the paying account's balance, take such a pay off it, and say what you changed and why. One that is due on that date or soon after needs nothing (the plan only has it a few days early). If they can't say, leave the balance as given and say the plan may be off by up to one round of pay and bills. The
-  last day the bills were due is usually the better date for an update file too (a recent date before today is allowed), since everything keeps its day of the month: use the balance from then if they have it, otherwise today's balance worked back to before that day's pay and bills (take off the pay, add back the bills paid since, and say so). Items with begin dates keep their days. Spending that comes out through the month counts as
+  last day the bills were due is usually the better date for an update file too (a recent date before today is allowed), since everything keeps its day of the month: use the balance from then if they have it, otherwise today's balance worked back to before that day's pay and bills (take off the pay, add back the bills paid since, and say so). Items with begin dates keep their days, so the plan
+  charged this month's through-the-month spending (groceries) on its day and charges the next on the next: take what's still to be spent this month off the balance, and say so. In a plan without begin dates, spending that comes out through the month counts as
   due soon. The same goes for the begin date and balances of a plan you rebuild on such a day: begin it on the last day the bills were
   due, with the balances worked back as above to before that day's pay and bills, and the bills keep their day of the month. Worked back like this, the plan charges the whole
   month's through-the-month spending (groceries) on that day although part is already spent: add back what they say has been spent, or say

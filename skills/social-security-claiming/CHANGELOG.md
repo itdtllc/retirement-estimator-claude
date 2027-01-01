@@ -3,6 +3,12 @@
 The newest version is first. This add-on works alongside the Retirement Estimator skill and has its
 own version number.
 
+## 1.1.8 (2027-01-01)
+
+- **Couples:** clearer names for each person's Social Security and for the pairs you compare.
+- **Under 62:** an amount you read shortly before January isn't raised again, since January's raise doesn't change it.
+- **Comparing:** Claude says which graph lines to look at, and to compare the new choices with each other.
+
 ## 1.1.7 (2027-01-01)
 
 - **A plan that has no Social Security yet:** Claude now always connects the new Social Security incomes to

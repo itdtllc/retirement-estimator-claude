@@ -7,6 +7,16 @@ has its own version numbers, listed after it. The newest version is first in eac
 
 The newest version is first. The skill's version is separate from the app's version.
 
+### 1.6.9 (2027-01-01)
+
+- **Spending an account down, near the end or with a small account:** the monthly spending came out too low when your
+  other income is more than what's left in the account. Corrected; if that's you, ask Claude to redo the figure.
+- **A spend-down plan that ends earlier in the month than its payment day** no longer counts one withdrawal too many.
+- **Required withdrawals in a spend-down plan** are compared with your withdrawals for each calendar year.
+- **A change to keep and a what-if in one request:** Claude gives you two files and the order to open them in.
+- **Bringing a plan up to date partway through the month** accounts for groceries you haven't bought yet, also in a
+  plan with start dates.
+
 ### 1.6.8 (2027-01-01)
 
 - **Spending an account down, the redo before each withdrawal:** in a plan without begin dates the new monthly
@@ -243,6 +253,12 @@ The newest version is first. The skill's version is separate from the app's vers
 
 The newest version is first. This add-on works alongside the Retirement Estimator skill and has its
 own version number.
+
+### 1.1.8 (2027-01-01)
+
+- **Couples:** clearer names for each person's Social Security and for the pairs you compare.
+- **Under 62:** an amount you read shortly before January isn't raised again, since January's raise doesn't change it.
+- **Comparing:** Claude says which graph lines to look at, and to compare the new choices with each other.
 
 ### 1.1.7 (2027-01-01)
 

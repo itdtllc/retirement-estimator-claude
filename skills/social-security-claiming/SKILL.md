@@ -9,7 +9,7 @@ You work out the person's own Social Security retirement benefit at each claimin
 to compare, then add those ages to their Retirement Estimator plan so they can see them side by
 side with **Compare Graphs**.
 
-This is **version 1.1.7** of this add-on to the Retirement Estimator skill. If the person asks which
+This is **version 1.1.8** of this add-on to the Retirement Estimator skill. If the person asks which
 version they have, tell them, with the matching `CHANGELOG.md` entry. Newer versions are at
 itdtllc.com/data/SocialSecurityClaimingSkill.zip. To update in the Claude app or claude.ai: tap
 their name or initials ▸ **Settings**, then under **Customize** ▸ **Skills** ▸
@@ -62,7 +62,9 @@ turned 62 (3.6% for January 2027; `announcedColas` in the output). Tell them. If
 that raise, pass `--today` as that January 1, so it isn't added twice, and start "now" from there. If they don't know, assume
 it's not included and say so. **From January 1 on,** the script takes that January's raise as already in the amount. Ask when
 they read it: if before January 1 (an older statement), pass `--amount-as-of` with that date (`2026-12-31` if they only
-know "last year") so the raise is added; if they can't say, take it as current and say so. If the output has `outOfDate`, do what it says before showing any amounts; if you can't look
+know "last year") so the raise is added; if they can't say, take it as current and say so. That is for people who had turned 62 by then. For someone
+younger, January's raise doesn't change the statement's estimate: take an amount read in the last few months as current, and pass `--amount-as-of`
+only for an older one. If the output has `outOfDate`, do what it says before showing any amounts; if you can't look
 the raise up, ask them for it or say the assumed rate was used.
 
 Don't ask for their Social Security number or anything that identifies them.
@@ -168,8 +170,8 @@ and `to` exist), and hand it over the way that skill says.
 **Couples:** the script works out one person at a time. Run `benefits` for each, then build the
 plan's incomes, transfers and scenarios yourself; don't use `plan` for a couple, also when only one of them compares ages (it names nothing by person; a second run reuses
 its ids and names). Give each income a per-person id and name (e.g. `lee_ss67`, "Lee Social Security
-at 67"), its transfers in the same place as the old Social Security's, and one scenario
-per **pair** they want to compare, with `exclude` switching off every other Social Security income.
+at 67"; a first part adds its year, `lee_ss67_2033`, "Lee Social Security at 67 in 2033"), its transfers in the same place as the old Social Security's, and one scenario
+per **pair** they want to compare, named for it ("Both at 67", "Lee 70, Ann 62"), with `exclude` switching off every other Social Security income.
 Don't make every combination (three ages each is nine scenarios); ask which pairs, suggesting both
 at full retirement age and both at 70. Spousal and survivor benefits stay out of scope (above).
 
@@ -188,7 +190,9 @@ both runs, so the rows are like for like: run each without it first, then again 
 retirement-estimator skill's plans need anyway, covers them; say so in a line if they don't have it.
 
 **Import:** a new file name, imported with **Compare**, keeps their current plan. Then:
-Estimator tab ▸ **Compare Graphs**, and pick two of the new scenarios. As always, read results
+Estimator tab ▸ **Compare Graphs**, and pick two of the new scenarios (Compare adds "Compare" to every name). Compare the new scenarios with each
+other, not with the old plan: an old Social Security item that started in another month has its raises then, not in January, so even the same age
+differs a little. Look at the accounts that pay the bills; the last one in the order usually shows the difference best. As always, read results
 from the app; don't claim them yourself.
 
 ## 4. Things to avoid

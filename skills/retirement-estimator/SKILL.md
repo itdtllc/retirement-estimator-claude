@@ -32,7 +32,7 @@ The files in this skill:
 - `examples/Retirement Plan Age 67.financialplan`: a complete, tested plan.
 - `CHANGELOG.md`: what changed in each version of this skill.
 
-This is **version 1.6.8** of the skill. If the person asks which version they have, or what's new,
+This is **version 1.6.9** of the skill. If the person asks which version they have, or what's new,
 tell them the version and the matching `CHANGELOG.md` entry. Newer versions are at
 itdtllc.com/data/RetirementEstimatorSkill.zip. To update in the Claude app or claude.ai: tap their name or
 initials ▸ **Settings**, then under **Customize** ▸ **Skills** ▸ **+ Add** ▸ **Upload skill**, choose
@@ -307,8 +307,8 @@ each step. Use the app's exact names (help §2–§3):
 
 1. **See what was entered:** **Money** tab ▸ Income, Investments, Expenses or Transfers ▸ tap an item.
 2. **See the graph:** the **Estimator** tab ▸ tap their scenario (e.g. "My Retirement") ▸
-   **View Graph**. Tap a point on a line to see its name, date and amount (where lines overlap, tap again for the next: app 1.8.1 or later). Pinch to zoom. If a
-   yearly item isn't due on the scenario's start day, a list with an Advisory comes first: tell them
+   **View Graph**. Tap a point on a line to see its name, date and amount (where lines overlap, tap again for the next: app 1.8.1 or later). Pinch to zoom. If an
+   item isn't due on the scenario's start day (a yearly one; bills on the 1st after an update that starts on a payday), a list with an Advisory comes first: tell them
    beforehand to tap **Continue Anyway** (Auto-Fix All would move the plan's start).
 3. **Ask them for a screenshot** of the graph, so you can read the results with them.
 4. **Optional, when it fits:**
@@ -321,7 +321,7 @@ each step. Use the app's exact names (help §2–§3):
    Plan Summary or the graph gives an estimate). Tell them which years fall short and offer a what-if.
 
 The results come from the app's own calculations. You can't work them out yourself, so always read
-them from the app: a screenshot, the Plan Summary text, a CSV report, or what they tell you. Before that, a figure from this skill's scripts or from plain arithmetic on the plan's own numbers may be given, called your estimate that the app will confirm.
+them from the app: a screenshot, the Plan Summary text, a CSV report, or what they tell you. Before that, a figure from this skill's scripts or from arithmetic on the plan's own numbers (month by month too, if it first reproduces their CSV) may be given, called your estimate that the app will confirm.
 
 **Suggestion: a detailed check with a CSV report.** Offer it, don't push it. A CSV report has every item's
 settings and every period in detail, so you can check the plan closely (layout and reading tips:
@@ -339,7 +339,7 @@ Rough file size: rows = periods in the scenario (a monthly scenario over 45 year
 is about 540 rows), times the number of items. Offer the smaller option first: a scenario that
 reports by year cuts the rows by 12 (the report follows the scenario's schedule). If they'd rather
 save their usage, the graph screenshot is enough for most questions. If they send a CSV before
-you've said this, give the usage note in a line and ask what to check before reading it.
+you've said this, give the usage note in a line and, unless they've said, ask what to check before reading it.
 
 If they want it:
 
@@ -385,7 +385,7 @@ with `shortcuts run`.
    one graph (§3.4, Estimator tab ▸ Compare Graphs).
 3. Read both results and explain the difference in one or two sentences.
 
-If they want to keep the change, update the main plan file and import it with **Replace** (ask first).
+If they want to keep the change, update the main plan file and import it with **Replace** (ask first). A change to keep **and** a what-if in one request: two files. Replace with the changed plan goes first (it clears everything, earlier what-ifs too), then Compare with the what-if, which is a copy of the changed plan.
 
 **When to start Social Security** ("62 or 70?", "what would I get at 67?"): if the
 **social-security-claiming** skill is available, use it. It works out the benefit at any claiming
@@ -393,7 +393,7 @@ age with SSA's rules and adds each age as its own scenario. If it isn't, tell th
 that ITDT offers it as an add-on skill at itdtllc.com/data/SocialSecurityClaimingSkill.zip, added the
 same way as this skill. You can still do the what-if without it: their Social Security statement (my
 Social Security at ssa.gov) lists the monthly amount at each claiming age, so use the amounts they
-give you and change only the Social Security income's amount and `begin` date.
+give you and change only the Social Security income's amount and `begin` date. A later age's amount is usually in today's dollars: raise it as `reference/recipes.md` says ("Income that starts later").
 
 **Spending an account down by a target age** ("How much can I spend so my IRA lasts until 90?"):
 follow `reference/spend_down.md`. It finds the spending with `scripts/spend_down.py`, covers the
