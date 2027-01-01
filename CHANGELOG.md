@@ -7,6 +7,12 @@ has its own version numbers, listed after it. The newest version is first in eac
 
 The newest version is first. The skill's version is separate from the app's version.
 
+### 1.6.5 (2027-01-01)
+
+- **A plan rebuilt partway through the month:** Claude now says that yearly raises count from the plan's new
+  start date, and accounts for spending that comes out through the month, such as groceries. Version 1.6.4 had
+  this wrong.
+
 ### 1.6.4 (2027-01-01)
 
 - **Updating your balances on a day your bills aren't due:** Claude now asks which pay and bills have just gone

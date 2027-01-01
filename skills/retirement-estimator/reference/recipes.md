@@ -161,7 +161,11 @@ SKILL.md §3 has the general rules; these apply them.
   Checked in the app (2027-01-01): updated to April 2, rent due on the 1st is charged again on April 2. So look at when each pay and bill really falls next. One that has just happened (rent paid yesterday, next due in a month) is repeated by the plan on the update's date: add such a bill back to the paying account's balance, take such a pay off it, and say what you changed and why. One that is due on that date or soon after needs nothing (the plan only has it a few days early). If they can't say, leave the balance as given and say the plan may be off by up to one round of pay and bills. When they have the balance from then, the
   last day the bills were due is a simpler date to use (a recent date before today is allowed). Items with begin dates keep their days. Spending that comes out through the month counts as
   due soon. The same goes for the begin date and balances of a plan you rebuild on such a day: begin it on the last day the bills were
-  due, with the balances worked back as above, and the bills keep their day and their raise month.
+  due, with the balances worked back as above, and the bills keep their day of the month. Worked back like this, the plan charges the whole
+  month's through-the-month spending (groceries) on that day although part is already spent: add back what they say has been spent, or say
+  the account runs low by up to that month's amount. Yearly raises of items without a begin date count from the new begin date in either
+  case (a plan begun in February and rebuilt to June 1 raises them each June; checked in the app): say so, or keep the month with the parts
+  in "When raises come".
 - **"Bring it up to date and show me old against new."** Leave the plan in the app as it is and give the changed plan (new balances,
   new amounts, its own `planName` and scenario name) to import with **Compare**; both are then on one graph from the new plan's begin.
   Offer Replace afterwards, if they want the new one to be their plan.
