@@ -32,7 +32,7 @@ The files in this skill:
 - `examples/Retirement Plan Age 67.financialplan`: a complete, tested plan.
 - `CHANGELOG.md`: what changed in each version of this skill.
 
-This is **version 1.6.6** of the skill. If the person asks which version they have, or what's new,
+This is **version 1.6.7** of the skill. If the person asks which version they have, or what's new,
 tell them the version and the matching `CHANGELOG.md` entry. Newer versions are at
 itdtllc.com/data/RetirementEstimatorSkill.zip. To update in the Claude app or claude.ai: tap their name or
 initials ▸ **Settings**, then under **Customize** ▸ **Skills** ▸ **+ Add** ▸ **Upload skill**, choose
@@ -484,7 +484,7 @@ Then:
   what-ifs to compare in the app, with a note to consult a financial advisor for advice.
 - Don't invent numbers they didn't give. Use the stated defaults and say so.
 - Don't edit exported `.dat` files. They're encrypted; use a CSV report instead (§7).
-- Don't Replace their plan without asking.
+- Don't Replace their plan without asking (can't ask: give the steps after the summary, as theirs to take if it is right).
 - Don't claim a result you haven't read from the app (or that the person hasn't told you they see); an estimate is called an estimate (§6).
 
 ## Copyright and license

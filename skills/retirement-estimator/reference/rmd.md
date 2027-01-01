@@ -37,7 +37,9 @@ and add what's left after tax to where it goes (usually Savings), and say you di
   RMDs through a holding account ("When the account already pays an expense", below). Each year the
   account then pays the larger of the RMD and what it already pays, never both.
 - **A spend-down plan** (`spend_down.md`): its withdrawal is usually above the RMD every year, so check the years and say
-  so; add the holding account only if a year comes out short.
+  so; add the holding account only if a year comes out short. This year's RMD, if still to come, is not taken off the balance here: the plan's
+  withdrawals for the rest of the year count toward it, so compare their total with it (balance of last December 31 ÷ the factor; without
+  that balance, estimate from the one they gave and say the custodian's figure decides). The script's yearly rows run from the plan's begin, not January.
 
 ## Check the plan against the RMDs
 

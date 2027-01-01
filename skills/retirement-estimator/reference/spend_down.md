@@ -51,8 +51,10 @@ Checked in the app (2026-10-14): the account was within $15 of $0 at the target 
 
 ## 3. Build the plan
 
-- Every item and the scenario **begin on the same date**: the month of the next withdrawal. An
-  account's `balance` is its value on its begin date. If that is a few days away, use today's balance and say so.
+- Every item and the scenario **begin on the same date**: the month of the next withdrawal (none planned yet: the 1st of next month). An
+  account's `balance` is its value on its begin date. If that is a few days away, use today's balance (or the latest statement's) and say so.
+- Cash they keep in checking as a cushion stays out of the plan unless they ask; say so. Other income on a day that fits no
+  schedule (Social Security on the second Wednesday) is entered on the plan's day.
 - The scenario ends on the last day of the target month.
 - **Only the withdrawal, no bills** ("raise my withdrawal 2.5% a year"): run the script with `--income 0` and
   the raise as `--inflation`. The expense is then the withdrawal after tax; name it "IRA Withdrawal" and
@@ -111,7 +113,8 @@ The right spending changes every time the balance changes. Before each withdrawa
 however often they withdraw), they give you the account's **new balance** (from the statement, at
 the start of the withdrawal date) and the date. Then the new balance goes into the app one of three
 ways. The first two use Update Balances (app 1.8.0 or later) and are the quickest. Ask which they'd
-like if they haven't said; the update file is the least typing for them.
+like if they haven't said; the update file is the least typing for them. Before the plan's begin date Update Balances has nothing to
+update (help §2.8): a redo before the first withdrawal is a corrected plan file (the third way).
 
 **An update file (you fill Update Balances in for them).** Run the script from the withdrawal date
 with the new balance and **`--update-balances`**:

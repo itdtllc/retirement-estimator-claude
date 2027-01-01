@@ -2,6 +2,14 @@
 
 The newest version is first. The skill's version is separate from the app's version.
 
+## 1.6.7 (2027-01-01)
+
+- **Bringing a plan up to date on a day that isn't your bills' day:** Claude can keep your pay and bills on their
+  usual day from today's balances alone, and tells you when the first moved raise comes.
+- **A change partway through the year** now starts on the day of the month your plan's pay and bills use.
+- **Spending an account down:** clearer handling of this year's required withdrawal, of a first redo before the
+  plan begins, and of cash you keep aside.
+
 ## 1.6.6 (2027-01-01)
 
 - **Paying a loan off early with one payment:** Claude adds the payoff as a one-time cost in place of that
