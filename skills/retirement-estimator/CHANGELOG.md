@@ -2,6 +2,11 @@
 
 The newest version is first. The skill's version is separate from the app's version.
 
+## 1.6.10 (2027-01-01)
+
+- **Required withdrawals when you already withdraw from the account:** Claude compares them with your withdrawal
+  including its tax, tells you which years it covers and the first year it doesn't, and describes the tax correctly.
+
 ## 1.6.9 (2027-01-01)
 
 - **Spending an account down, near the end or with a small account:** the monthly spending came out too low when your

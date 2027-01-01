@@ -9,7 +9,7 @@ You work out the person's own Social Security retirement benefit at each claimin
 to compare, then add those ages to their Retirement Estimator plan so they can see them side by
 side with **Compare Graphs**.
 
-This is **version 1.1.8** of this add-on to the Retirement Estimator skill. If the person asks which
+This is **version 1.1.9** of this add-on to the Retirement Estimator skill. If the person asks which
 version they have, tell them, with the matching `CHANGELOG.md` entry. Newer versions are at
 itdtllc.com/data/SocialSecurityClaimingSkill.zip. To update in the Claude app or claude.ai: tap
 their name or initials ▸ **Settings**, then under **Customize** ▸ **Skills** ▸
@@ -159,10 +159,17 @@ What it does:
 **A plan that runs on another day of the month** (bills on the 15th): the Social Security incomes still begin on the 1st,
 their payment date; their transfers run on the plan's day. Nothing to change.
 
-**A first payment before the scenario begins** (a "now" claim in a plan that starts later in the month, say): that
-income is already under way for the plan, so it gets no `begin`, as the retirement-estimator skill says for any
-item under way; it keeps its `end` if it is the first of two parts. The `plan` command does this and says so in the
-item's `notes`; do the same when you build the incomes yourself.
+**A first payment before the scenario begins** (a "now" claim in a plan that starts later in the month, or a plan that
+starts at retirement, years after the claim): that income is already under way for the plan, so it gets no `begin`, and its
+amount is the one for the year the scenario begins, with every January raise up to then. Unless the scenario begins in
+January, it is in two parts: that year only (no `begin`, `end` December 31), then from the next January 1. The `plan`
+command does this and says so in the item's `notes`; do the same when you build the incomes yourself.
+
+**Dates on the old Social Security's transfers:** a `begin` or `end` that only followed the old claiming age is left out of
+the copies, or an earlier age would pay nothing until the old date. When you copy transfers yourself, do the same.
+
+**An age that starts after the scenario ends** has no Social Security at all in its scenario; the `plan` command says which.
+Tell the person before they compare, and offer a later end.
 
 Then check the output against the retirement-estimator rules (valid JSON, every transfer's `from`
 and `to` exist), and hand it over the way that skill says.

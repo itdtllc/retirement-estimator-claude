@@ -7,6 +7,11 @@ has its own version numbers, listed after it. The newest version is first in eac
 
 The newest version is first. The skill's version is separate from the app's version.
 
+### 1.6.10 (2027-01-01)
+
+- **Required withdrawals when you already withdraw from the account:** Claude compares them with your withdrawal
+  including its tax, tells you which years it covers and the first year it doesn't, and describes the tax correctly.
+
 ### 1.6.9 (2027-01-01)
 
 - **Spending an account down, near the end or with a small account:** the monthly spending came out too low when your
@@ -253,6 +258,15 @@ The newest version is first. The skill's version is separate from the app's vers
 
 The newest version is first. This add-on works alongside the Retirement Estimator skill and has its
 own version number.
+
+### 1.1.9 (2027-01-01)
+
+- **A plan that begins after Social Security's first payment** (one that starts when you retire, say) now has every
+  January raise up to its start. Before, the amount was too low when the plan began in a later year, and the raises
+  came in the plan's starting month instead of January. If that's your plan, ask Claude to compare the ages again.
+- **A plan whose Social Security transfer has a start date:** every claiming age you compare now pays your bills from its
+  own first payment, not from the old date. If that's your plan, ask Claude to compare the ages again.
+- **An age that starts after your plan ends:** Claude tells you that its scenario has no Social Security.
 
 ### 1.1.8 (2027-01-01)
 

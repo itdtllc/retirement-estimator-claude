@@ -145,17 +145,22 @@ RMD and its usual amount. A larger RMD leaves the rest in the holding account; a
 topped up by the account as before. Checked in the app (2026-10-20), for a growing withdrawal and a
 bill paid directly. Three details:
 
-- In a year the RMD is smaller, it counts toward the expense after its tax, so the account pays its
-  usual amount plus the tax on the RMD part (at 12%, about $12,000 more on a $100,000 RMD).
+- In a year the RMD is smaller, it counts toward the expense after its tax. If the account's own transfer adds its tax on top
+  (`taxMode: "add"`) at the same rate, the year's total is exactly the usual one (checked in the app, 2027-01-01: $28,457 with and without the
+  RMDs). If that transfer has no tax, or takes it out (`"subtract"`), the account pays its usual amount plus the tax on the RMD part (at 12%, about $12,000
+  more on a $100,000 RMD).
 - When the account pays anything else during the year, its RMD transfers come out a little below the true
   RMD, because the monthly percent is of a shrinking balance. Check the account's **total** for the year.
-- When the holding account pays a measuring expense, savings receives the full amount instead of the
+- When the holding account pays a measuring expense whose own transfer takes the tax out, savings receives the full amount instead of the
   amount after tax; the tax was paid on the RMD.
 
 Tell the person in plain words, without asking them to pick a method: "Each year your 401(k) pays
 whichever is larger: your RMD or your usual withdrawal. RMD money you don't need is kept in a new
-account, RMD Brokerage." If the first RMD is within about three years, give that
-year's estimate next to the usual amount that year (grown by its yearly increase) before writing the file. If it's further off, don't
+account, RMD Brokerage." If the first RMD is within about three years, or they ask whether what they
+take already covers it, give estimates before writing the file: the first RMD year and a few later ones, next to the usual withdrawal
+**with its tax** (that is what counts toward the RMD; without it a covered year can look short). When the account pays one growing withdrawal and nothing else, `scripts/spend_down.py --spending
+<the withdrawal>` with the account's balance, return, `--inflation <its yearly increase>` and `--withdrawal-tax` prints both by year (`byCalendarYear`: compare `withdrawn` with `startBalance` ÷ the factor).
+Cover can end after a few years, since the factor shrinks: name the first short year. Otherwise, if the first RMD is further off, don't
 project it yourself; read it from the app after the import. The app's transfer form will show "Percent
 transfers from "401(k)" total …%"; that's expected: it adds up every RMD percent and the 100% to the
 expense, but only one RMD runs each year and a transfer to an expense never pays more than it owes.

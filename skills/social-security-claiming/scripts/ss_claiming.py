@@ -255,6 +255,37 @@ def compute(pia, birth, ages, cola_pct=None, today=None, amount_date=None):
 
 # ---------------------------------------------------------------- plan
 
+def full_date(text):
+    """A plan date as YYYY-MM-DD ('2027-03' means the 1st), or ''."""
+    text = str(text or "")
+    return text + "-01" if len(text) == 7 else text
+
+
+def at_scenario_start(result, r, start):
+    """r as the plan needs it when its first payment comes before the scenario begins: the amount of the
+    scenario's first year, with every January raise up to then, and the next January's."""
+    cola, year = result["colaPercentPerYear"], int(start[:4])
+    r = dict(r, underWay=True)
+    if not cola:
+        return r
+    birth, base = date.fromisoformat(result["birthDate"]), date.fromisoformat(result["amountAsOf"])
+    grown = [cola_growth(birth, base, y, cola) for y in (year, year + 1)]
+    r["monthlyAtStart"] = round(float(r["monthlyTodayDollars"] * grown[0][0]), 2)
+    r["announcedColas"] = grown[0][1]
+    r["colasBeforeStart"] = cola_count(base, year, int(start[5:7]))
+    r.pop("nextJanuary", None)
+    if start[5:7] != "01":  # without a begin the raise comes in the scenario's own month
+        r["nextJanuary"] = f"{year + 1}-01-01"
+        r["monthlyFromNextJanuary"] = round(float(r["monthlyTodayDollars"] * grown[1][0]), 2)
+    return r
+
+
+def never_paid(result, scenario):
+    """Claiming ages whose first payment comes after the scenario ends."""
+    end = full_date(scenario.get("end"))
+    return [r["claimingAge"] for r in result["results"] if end and r["firstPaymentDate"] > end]
+
+
 def add_to_plan(plan, result, base_scenario=None, replace_id=None, tax_percent=None):
     """Return a new plan with one SS income and one scenario per claiming age."""
     plan = copy.deepcopy(plan)
@@ -282,13 +313,26 @@ def add_to_plan(plan, result, base_scenario=None, replace_id=None, tax_percent=N
         raise SystemExit("Already passed, can't be added: " + ", ".join(passed)
                          + ". Use 'now' for the earliest month they can still start.")
 
+    start = full_date(base.get("begin"))
+    # An end date the old Social Security had stays (none if any part of it runs to the plan's end).
+    old_ends = [full_date(i.get("end")) for i in olds]
+    old_end = max(old_ends) if old_ends and all(old_ends) else ""
+
     new_ids = []      # one list of income ids per claiming age
     new_incomes = []
     for r in result["results"]:
+        # A first payment before the scenario begins: the income is under way for the plan, so it gets no begin
+        # (the app would count every payment since an earlier begin at the scenario's start, all at once).
+        if start and r["firstPaymentDate"] < start:
+            r = at_scenario_start(result, r, start)
         sid = "ss" + r["claimingAge"].replace(" and ", "_").replace(" months", "m").replace(" month", "m")
         amount = r.get("monthlyAtStart", r["monthlyTodayDollars"])
         inc = {"id": sid, "name": f"Social Security at {r['claimingAge']}",
                "amount": amount, "every": "month", "begin": r["firstPaymentDate"]}
+        if r.get("underWay"):
+            del inc["begin"]
+        if old_end > max(r["firstPaymentDate"], r.get("nextJanuary", ""), start):
+            inc["end"] = old_end
         if cola:
             inc["growthPercentPerYear"] = cola
         tax = tax_percent if tax_percent is not None else (old or {}).get("taxPercent")
@@ -299,27 +343,28 @@ def add_to_plan(plan, result, base_scenario=None, replace_id=None, tax_percent=N
                         + (f", grown by {r['colasBeforeStart']} COLA(s) of {cola}%" if cola else "")
                         + "".join(f" (January {y}: SSA's announced {p:g}%)" for y, p in r.get("announcedColas", {}).items())
                         + f". Benefit for {r['firstBenefitMonth']} is paid in the following month.")
+        if r.get("underWay"):
+            inc["notes"] += (f" First paid {r['firstPaymentDate']}, before the scenario begins ({start}), so it has "
+                             f"no begin date and the amount is the one for {start[:4]}.")
         ids = [sid]
         if r.get("nextJanuary") and cola:
-            year = int(r["firstPaymentDate"][:4])
+            year = int(r["nextJanuary"][:4]) - 1
             first = dict(inc, id=f"{sid}_{year}", name=f"{inc['name']} in {year}", end=f"{year}-12-31")
             del first["growthPercentPerYear"]
             first["notes"] += f" This item is {year} only, so the next COLA comes in January."
             inc["amount"], inc["begin"] = r["monthlyFromNextJanuary"], r["nextJanuary"]
-            inc["notes"] += (f" Payments start {r['firstPaymentDate']} as \"{first['name']}\"; "
+            inc["notes"] += (f" Payments start {start if r.get('underWay') else r['firstPaymentDate']} as \"{first['name']}\"; "
                              f"this item follows from January {year + 1} with one more COLA.")
             new_incomes.append(first)
             ids.insert(0, first["id"])
         new_ids.append(ids)
         new_incomes.append(inc)
     all_ids = [x for ids in new_ids for x in ids]
-    # A first payment before the scenario begins: the income is under way for the plan, so it gets no begin
-    # (the app would count every payment since an earlier begin at the scenario's start, all at once).
-    start = str(base.get("begin") or "")
-    start = start + "-01" if len(start) == 7 else start
-    for i in new_incomes:
-        if start and i.get("begin") and i["begin"] < start:
-            i["notes"] += f" First paid {i.pop('begin')}, before the scenario begins ({start}), so it has no begin date."
+    taken = {i["id"] for k in ("income", "investments", "expenses") for i in plan.get(k, [])} - set(replace_ids)
+    twice = [x for x in all_ids if x in taken]
+    if twice:
+        raise SystemExit(f"The plan already has {', '.join(twice)}, from an earlier comparison. Use the plan from before that "
+                         "comparison, or give every old Social Security id with --replace.")
 
     if old:
         pos = incomes.index(old)
@@ -337,6 +382,11 @@ def add_to_plan(plan, result, base_scenario=None, replace_id=None, tax_percent=N
                 for sid in all_ids:
                     t2 = dict(t)
                     t2["from"] = sid
+                    # Dates that only followed the old claiming age don't fit the new ones.
+                    if full_date(t.get("begin")) <= max(full_date(old.get("begin")), start):
+                        t2.pop("begin", None)
+                    if old.get("end") and full_date(t.get("end")) >= full_date(old["end"]):
+                        t2.pop("end", None)
                     out.append(t2)
             elif t["from"] not in replace_ids:
                 out.append(t)
@@ -413,6 +463,11 @@ def main():
         f.write("\n")
     json.dump(result, sys.stdout, indent=2)
     print(f"\nWrote {a.out}")
+    base = next((s for s in plan["scenarios"] if s["name"] == a.scenario), plan["scenarios"][0])
+    late = never_paid(result, base)
+    if late:
+        print(f"Starting after the scenario ends ({base['end']}), so those scenarios have no Social Security at all: "
+              f"age {', '.join(late)}. Tell the person, or give the plan a later end.", file=sys.stderr)
     if not a.replace:
         print("The new Social Security incomes have NO transfers yet: add one for each (SKILL.md, --replace), "
               "or they pay nothing in the plan.", file=sys.stderr)

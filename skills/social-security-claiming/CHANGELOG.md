@@ -3,6 +3,15 @@
 The newest version is first. This add-on works alongside the Retirement Estimator skill and has its
 own version number.
 
+## 1.1.9 (2027-01-01)
+
+- **A plan that begins after Social Security's first payment** (one that starts when you retire, say) now has every
+  January raise up to its start. Before, the amount was too low when the plan began in a later year, and the raises
+  came in the plan's starting month instead of January. If that's your plan, ask Claude to compare the ages again.
+- **A plan whose Social Security transfer has a start date:** every claiming age you compare now pays your bills from its
+  own first payment, not from the old date. If that's your plan, ask Claude to compare the ages again.
+- **An age that starts after your plan ends:** Claude tells you that its scenario has no Social Security.
+
 ## 1.1.8 (2027-01-01)
 
 - **Couples:** clearer names for each person's Social Security and for the pairs you compare.
