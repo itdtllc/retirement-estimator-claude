@@ -3,6 +3,12 @@
 The newest version is first. This add-on works alongside the Retirement Estimator skill and has its
 own version number.
 
+## 1.1.7 (2027-01-01)
+
+- **A plan that has no Social Security yet:** Claude now always connects the new Social Security incomes to
+  your bills, and says which tax it used.
+- **"When I retire"** as a claiming age means the month after your last month with pay.
+
 ## 1.1.6 (2027-01-01)
 
 - **A first payment dated before your plan starts** no longer gets a begin date in the plan, so its payments

@@ -9,7 +9,7 @@ You work out the person's own Social Security retirement benefit at each claimin
 to compare, then add those ages to their Retirement Estimator plan so they can see them side by
 side with **Compare Graphs**.
 
-This is **version 1.1.6** of this add-on to the Retirement Estimator skill. If the person asks which
+This is **version 1.1.7** of this add-on to the Retirement Estimator skill. If the person asks which
 version they have, tell them, with the matching `CHANGELOG.md` entry. Newer versions are at
 itdtllc.com/data/SocialSecurityClaimingSkill.zip. To update in the Claude app or claude.ai: tap
 their name or initials ▸ **Settings**, then under **Customize** ▸ **Skills** ▸
@@ -52,7 +52,7 @@ given or already in the plan.
 3. **Claiming ages to compare.** Any age from 62 to 70, in whole years or years and months (e.g.
    "64 and 6 months"). If they don't say, suggest 62, their full retirement age and 70, and say so.
    If they're already 62 or older, leave out ages that have passed and offer "now" (the earliest
-   month they can still start) instead.
+   month they can still start) instead. "When I retire" or "when I stop work" is the month after their last month with pay; offer the month before too.
 4. **Yearly cost-of-living increase (COLA)** to assume. If they have no view, use 2.5% and say it's
    an assumption they can change. If their plan already has a Social Security income with
    `growthPercentPerYear`, use that.
@@ -143,9 +143,10 @@ What it does:
 - `--replace <id>` swaps out the plan's existing Social Security income. Each transfer from it is
   copied for every new income, in the same place in the order, and its `taxPercent` carries over
   (or set one with `--tax`). Ask before replacing: "I'll replace your current Social Security
-  income with one for each claiming age; OK?" Without `--replace`, the new incomes are added and
-  you must add their transfers yourself (usually 100% to the main bills expense, placed where the
-  old Social Security transfer was).
+  income with one for each claiming age; OK?" Without `--replace` (the plan has no Social Security yet), the new incomes are added
+  **with no transfers**, and Social Security pays nothing in the plan until you add one for each income yourself: 100% to where the plan's
+  pay goes (or to the main bills expense), listed with the other income transfers. Then run the main skill's check. Give `--tax` by the
+  main skill's rule for a Social Security amount before tax (this skill doesn't work the tax out).
   If the plan's Social Security is already in two parts, give both ids: `--replace ss62_2028 ss62`.
 - Adds one scenario per claiming age, copied from the base scenario (the first one, or
   `--scenario "Name"`). Each scenario switches off the other ages' incomes with `exclude`, so only

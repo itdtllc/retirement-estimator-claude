@@ -33,7 +33,7 @@ python3 scripts/spend_down.py --balance 380000 --return 7 --start 2026-11-01 --e
 `--start` is the month of the next withdrawal; `--end` is the target month; `--target 50000`
 leaves a reserve. It prints the monthly spending, this month's withdrawal (tax included), and the
 balance year by year. `--spending 4500` checks a given level instead. For a redo that goes into the
-app through Update Balances or an update file, add `--update-balances` (§7).
+app through Update Balances or an update file, add `--update-balances` only when the account has a begin date (§7).
 
 If the plan has more than one account paying bills, or other transfers, use the script for a first
 guess, build the plan, and have them import it with **Compare**. Read the account's last value
@@ -117,7 +117,7 @@ like if they haven't said; the update file is the least typing for them. Before 
 update (help §2.8): a redo before the first withdrawal is a corrected plan file (the third way).
 
 **An update file (you fill Update Balances in for them).** Run the script from the withdrawal date
-with the new balance and **`--update-balances`**:
+with the new balance, and with **`--update-balances`** only when the account has a `begin` date in the plan (not in the plans this file builds; see "Why" below):
 
 ```bash
 python3 scripts/spend_down.py --balance 362000 --update-balances --return 7 --start 2026-11-01 \
@@ -129,18 +129,23 @@ with `asOf` = the withdrawal date, the account's statement balance under `balanc
 monthly spending under `amounts` for the spending expense, using the names exactly as in the app.
 They open it, check the values, and tap **Review** ▸ **Apply**.
 
-**Update Balances by hand.** Same script run, with `--update-balances`. Give them the three values to
+**Update Balances by hand.** Same script run, with or without `--update-balances` by the same rule. Give them the three values to
 enter: Money ▸ **Update Balances**, the date = the withdrawal date, the account's balance = the
 statement balance, and the spending expense's amount = the new monthly spending. Then **Review** ▸
 **Apply**.
 
-Why `--update-balances`: Update Balances keeps the account's compounding day. It stores the balance
+Why `--update-balances`, and when: for an account **with a begin date**, Update Balances keeps the account's compounding day. It stores the balance
 entered for the start of that day with that day's interest added (Review shows it, e.g. "Balance
 $364,046.80 … That is $362,000.00 at the start of 11/01/2026 with its interest"), so the account
 also grows in the first month. Solving without the flag leaves money at the end: about $9,300 at 95
 on a $362,000 IRA (checked in the app, 2026-10-26). Use the withdrawal date, which for a monthly
 plan is the account's compounding day; another date carries the balance to the next compounding
-date and the numbers won't match.
+date and the numbers won't match. An account **with no begin date** is stored exactly as entered, with no interest added for that day, so
+run the script **without** the flag: with it the spending comes out too high and the account ends short (checked in the app, 2027-01-01:
+$397,300 updated to May 1, target $20,000 in 2044; without the flag the app ends at $20,002, with it at $12,909; the same plan with begin
+dates and the flag ends at $20,005). Every update also restarts the count for yearly raises, so with monthly redos the app never reaches one: the
+redo sets the spending each time, and when their Social Security deposit really changes, use the new amount in `--income` and put it in
+the update's `amounts`. Dated a day or two ahead (the withdrawal falls on a weekend), use today's balance and say so.
 
 **A new plan file.** Run the script without `--update-balances`. Give them an updated plan file with
 **every begin date moved to the withdrawal date** and the new balance, a new file name, and have

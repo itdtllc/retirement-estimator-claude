@@ -413,6 +413,9 @@ def main():
         f.write("\n")
     json.dump(result, sys.stdout, indent=2)
     print(f"\nWrote {a.out}")
+    if not a.replace:
+        print("The new Social Security incomes have NO transfers yet: add one for each (SKILL.md, --replace), "
+              "or they pay nothing in the plan.", file=sys.stderr)
 
 
 if __name__ == "__main__":

@@ -17,7 +17,8 @@ value in the app and adjust (see reference/spend_down.md).
 Add --spending 4800 to check a given spending level instead of solving for it.
 
 Add --update-balances when the new balance goes into the app through Update Balances or an update
-file (not a new plan file). Update Balances keeps the account's compounding day: the statement
+file (not a new plan file) AND the account has a begin date in the plan. An account with no begin
+date is stored as entered: leave the flag out. For a dated account Update Balances keeps the account's compounding day: the statement
 balance at the start of that day is stored with that day's interest added, so the account grows in
 the first month too. Without the flag, the solved spending leaves money over at the end.
 """
@@ -64,8 +65,9 @@ def main():
     p.add_argument("--target", type=float, default=0, help="Balance to leave at the end (default 0)")
     p.add_argument("--spending", type=float, default=None, help="Check this monthly spending instead of solving")
     p.add_argument("--update-balances", action="store_true",
-                   help="The balance goes in through Update Balances or an update file on the account's "
-                        "compounding day (the app adds that day's interest), not a new plan file")
+                   help="The balance goes in through Update Balances or an update file on the compounding day of "
+                        "an account that has a begin date (the app adds that day's interest). Not for a new "
+                        "plan file, and not for an account with no begin date")
     a = p.parse_args()
     s = [int(x) for x in a.start.split("-")[:2]]
     e = [int(x) for x in a.end.split("-")[:2]]

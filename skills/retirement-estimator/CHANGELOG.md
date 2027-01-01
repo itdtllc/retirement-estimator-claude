@@ -2,6 +2,13 @@
 
 The newest version is first. The skill's version is separate from the app's version.
 
+## 1.6.8 (2027-01-01)
+
+- **Spending an account down, the redo before each withdrawal:** in a plan without begin dates the new monthly
+  spending came out slightly too high (about 0.3%) when it went in through Update Balances or an update file.
+  Corrected; if you use this, ask Claude to redo the figure before your next withdrawal.
+- **Required withdrawals in a spend-down plan:** what you already took this year counts toward the year's amount.
+
 ## 1.6.7 (2027-01-01)
 
 - **Bringing a plan up to date on a day that isn't your bills' day:** Claude can keep your pay and bills on their
